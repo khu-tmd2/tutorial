@@ -1,0 +1,38 @@
+# DFT 튜토리얼
+
+VASP로 DFT 계산을 처음 시작하는 연구실 신입생을 위한 튜토리얼입니다. 한 주에 한 주제씩, 직접 계산하고 결과를 그려 보면서 진행합니다.
+
+## 진행 방법
+
+1. 그 주의 페이지를 읽고 계산을 그대로 따라 합니다.
+2. 결과를 표와 그래프로 정리하고, 페이지에 있는 예시와 비교합니다.
+3. 페이지 끝의 과제를 풀어 봅니다.
+
+숫자가 예시와 소수점 끝까지 같을 필요는 없습니다. **경향이 같은지**, 다르다면 **왜 다른지**를 설명할 수 있으면 됩니다.
+
+## 일정
+
+| 주차 | 주제 | 배우는 것 |
+|---|---|---|
+| 시작하기 | 준비 | DFT 한눈에 보기, Linux와 job 제출, 도구 준비 |
+| Week 1 | VASP 기본 (Si) | 입력 파일, SCF, [k-point 수렴 테스트](week1/kpoints.md), DOS |
+| Week 2 | Si band structure | Brillouin zone, conventional과 primitive cell, band folding |
+| Week 3 | 부피에 따른 energy | EOS fitting, Si I/II/V의 transition pressure |
+| Week 4 | Structure relaxation | 셀 모양까지 relax한 결과를 Week 3과 비교 |
+| Week 5 | Structure relaxation 2 (MoS2) | vdW correction, 층간 거리에 따른 band |
+| Week 6 | Spin polarized 계산 (FM) | BCC Fe의 energy, DOS, magnetic moment |
+| Week 7 | Fe EOS | BCC, FCC, HCP 비교와 transition pressure |
+| Week 8 | AFM과 DFT+U | MnO의 PDOS와 band gap |
+
+구조 만들기 연습은 정해진 주차 없이 중간중간 해 봅니다.
+
+:::{note}
+지금은 링크가 있는 페이지만 볼 수 있습니다. 나머지는 준비 중입니다.
+:::
+
+```{toctree}
+:hidden:
+:caption: Week 1. VASP Basics
+
+K-point Convergence Test <week1/kpoints>
+```

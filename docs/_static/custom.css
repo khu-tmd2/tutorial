@@ -1,0 +1,4 @@
+/* 한글이 단어 중간에서 끊기지 않게 하고, 표 안의 글은 줄바꿈한다 */
+.rst-content { word-break: keep-all; overflow-wrap: break-word; }
+.wy-table-responsive table td,
+.wy-table-responsive table th { white-space: normal; }
