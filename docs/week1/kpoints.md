@@ -2,7 +2,7 @@
 
 **목표**: Si의 total energy가 k-point 수에 따라 어떻게 변하는지 확인하고, 계산에 쓸 k-point mesh를 스스로 정합니다.
 
-**준비물**: Si conventional cell(원자 8개)의 `POSCAR`, `POTCAR`, `INCAR`와 job script
+**준비물**: [입력 파일](inputs.md)에서 만든 Si conventional cell(원자 8개)의 `POSCAR`, `POTCAR`, `INCAR`와 `vjob`
 
 ## 왜 필요한가
 
@@ -63,7 +63,7 @@ EOF_K
 done
 ```
 
-각 폴더에 job script를 복사하고 job을 제출합니다.
+각 폴더에 `vjob`을 복사하고 `qsub vjob`으로 제출합니다.
 
 ## 3. 계산이 잘 끝났는지 확인하기
 

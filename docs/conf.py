@@ -3,7 +3,7 @@ author = ""
 html_title = "DFT Tutorial"
 
 extensions = ["myst_parser", "sphinx.ext.mathjax"]
-myst_enable_extensions = ["dollarmath", "amsmath", "colon_fence"]
+myst_enable_extensions = ["dollarmath", "amsmath", "colon_fence", "tasklist"]
 myst_heading_anchors = 3
 
 # 메뉴와 버튼을 영어로 두기 위해 en을 쓴다 (본문은 한국어)

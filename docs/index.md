@@ -15,7 +15,7 @@ VASP로 DFT 계산을 처음 시작하는 연구실 신입생을 위한 튜토�
 | 주차 | 주제 | 배우는 것 |
 |---|---|---|
 | 시작하기 | 준비 | DFT 한눈에 보기, Linux와 job 제출, 도구 준비 |
-| Week 1 | VASP 기본 (Si) | 입력 파일, SCF, [k-point 수렴 테스트](week1/kpoints.md), DOS |
+| Week 1 | VASP 기본 (Si) | [입력 파일](week1/inputs.md), SCF, [k-point 수렴 테스트](week1/kpoints.md), DOS |
 | Week 2 | Si band structure | Brillouin zone, conventional과 primitive cell, band folding |
 | Week 3 | 부피에 따른 energy | EOS fitting, Si I/II/V의 transition pressure |
 | Week 4 | Structure relaxation | 셀 모양까지 relax한 결과를 Week 3과 비교 |
@@ -34,5 +34,6 @@ VASP로 DFT 계산을 처음 시작하는 연구실 신입생을 위한 튜토�
 :hidden:
 :caption: Week 1. VASP Basics
 
+Input Files <week1/inputs>
 K-point Convergence Test <week1/kpoints>
 ```
