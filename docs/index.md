@@ -18,7 +18,7 @@ VASP로 DFT 계산을 처음 시작하는 연구실 신입생을 위한 튜토�
 | Week 1 | VASP 기본 (Si) | [입력 파일](week1/inputs.md), [SCF 계산과 결과 확인](week1/scf.md), [DOS 확인하기](week1/dos.md), [k-point 수렴 테스트](week1/kpoints.md) |
 | Week 2 | Si band structure | [Brillouin zone과 k-path](week2/bz.md), [conventional cell의 band](week2/conventional.md), [primitive cell과 band folding](week2/primitive.md) |
 | Week 3 | 부피에 따른 energy | [EOS fitting](week3/eos.md), [Si I/II/VII의 transition pressure](week3/transition.md) |
-| Week 4 | Structure relaxation | 셀 모양까지 relax한 결과를 Week 3과 비교 |
+| Week 4 | Structure relaxation | [Relaxation 하는 법](week4/relaxation.md), [셀 모양까지 relax한 EOS](week4/eos.md) |
 | Week 5 | Structure relaxation 2 (MoS2) | vdW correction, 층간 거리에 따른 band |
 | Week 6 | Spin polarized 계산 (FM) | BCC Fe의 energy, DOS, magnetic moment |
 | Week 7 | Fe EOS | BCC, FCC, HCP 비교와 transition pressure |
@@ -65,4 +65,12 @@ Primitive Cell and Band Folding <week2/primitive>
 
 Energy vs. Volume <week3/eos>
 Transition Pressure <week3/transition>
+```
+
+```{toctree}
+:hidden:
+:caption: Week 4. Structure Relaxation
+
+Structure Relaxation <week4/relaxation>
+EOS with Relaxation <week4/eos>
 ```
