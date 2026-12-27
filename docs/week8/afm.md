@@ -200,7 +200,7 @@ Mn1의 up DOS는 Mn2의 어느 것과 같습니까? Fermi level 아래에는 Mn1
 
 ## 다음 단계
 
-실험에서 MnO의 band gap은 약 3.6~4.1 eV입니다. AFM으로 계산해 절연체라는 것은 맞았지만 gap은 훨씬 작습니다. 다음 페이지에서는 [7장](../week7/transition.md)에서 본 DFT의 한계를 떠올리며, DFT+U로 이것을 보완합니다.
+실험에서 MnO의 band gap은 약 3.6~4.1 eV입니다. AFM으로 계산해 절연체라는 것은 맞았지만 gap은 훨씬 작습니다. [7장](../week7/transition.md)에서 본 DFT의 한계를 떠올리며, [DFT+U](dftu.md)로 이것을 보완합니다.
 
 ## 과제
 
