@@ -16,7 +16,7 @@ VASP로 DFT 계산을 처음 시작하는 연구실 신입생을 위한 튜토�
 |---|---|---|
 | 시작하기 | 준비 | [DFT 한눈에 보기](start/dft.md), [WSL 설치](start/wsl.md), [Linux 기초](start/linux.md), [도구 준비](start/tools.md), job 제출 |
 | Week 1 | VASP 기본 (Si) | [입력 파일](week1/inputs.md), [SCF 계산과 결과 확인](week1/scf.md), [DOS 확인하기](week1/dos.md), [k-point 수렴 테스트](week1/kpoints.md) |
-| Week 2 | Si band structure | Brillouin zone, conventional과 primitive cell, band folding |
+| Week 2 | Si band structure | [Brillouin zone과 k-path](week2/bz.md), conventional과 primitive cell, band folding |
 | Week 3 | 부피에 따른 energy | EOS fitting, Si I/II/V의 transition pressure |
 | Week 4 | Structure relaxation | 셀 모양까지 relax한 결과를 Week 3과 비교 |
 | Week 5 | Structure relaxation 2 (MoS2) | vdW correction, 층간 거리에 따른 band |
@@ -48,4 +48,11 @@ Input Files <week1/inputs>
 SCF Calculation <week1/scf>
 Density of States <week1/dos>
 K-point Convergence Test <week1/kpoints>
+```
+
+```{toctree}
+:hidden:
+:caption: Week 2. Band Structure
+
+Brillouin Zone <week2/bz>
 ```
