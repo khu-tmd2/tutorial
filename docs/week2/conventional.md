@@ -160,7 +160,7 @@ Si의 band를 다룬 reference를 찾아 비교합니다. [VASP Wiki의 cd Si](h
 - Valence band의 가장 높은 곳과 conduction band의 가장 낮은 곳은 어디입니까?
 
 :::{important}
-**같은 Si인데 band가 reference와 다르게 나올 것입니다.** 위의 순서를 제대로 따라 했다면 계산이 틀린 것이 아닙니다. 다음 페이지로 가기 전에 왜 다른지 먼저 생각해 보세요. 힌트는 [Brillouin Zone과 k-path](bz.md)에 있습니다.
+**같은 Si인데 band가 reference와 다르게 나올 것입니다.** 위의 순서를 제대로 따라 했다면 계산이 틀린 것이 아닙니다. [다음 페이지](primitive.md)로 가기 전에 왜 다른지 먼저 생각해 보세요. 힌트는 [Brillouin Zone과 k-path](bz.md)에 있습니다.
 :::
 
 :::{note}
