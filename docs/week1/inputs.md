@@ -190,7 +190,7 @@ mpiexec -machinefile $TMPDIR/machines -n $NSLOTS vasp_std
 
 이제 Si conventional cell(원자 8개)의 입력 파일을 만듭니다. 새 폴더에서 시작하세요.
 
-- **구조**: space group Fd-3m (No. 227), a = 5.43 Å, Si는 (0, 0, 0). VESTA에서 이 좌표를 쓰려면 Setting 1을 고릅니다.
+- **구조**: space group Fd-3m (No. 227), a = 5.44 Å, Si는 (0, 0, 0). VESTA에서 이 좌표를 쓰려면 Setting 1을 고릅니다.
 - **`POTCAR`**: 원소가 하나이므로 `cp $PP/Si/POTCAR .`로 복사하면 됩니다.
 - **`KPOINTS`, `INCAR`**: 위의 4번과 5번을 그대로 씁니다.
 - **`vjob`**: job 이름을 `Si`로 바꿉니다.
@@ -200,9 +200,9 @@ mpiexec -machinefile $TMPDIR/machines -n $NSLOTS vasp_std
 ```text
 Si
 1.0
-  5.4300000000  0.0000000000  0.0000000000
-  0.0000000000  5.4300000000  0.0000000000
-  0.0000000000  0.0000000000  5.4300000000
+  5.4400000000  0.0000000000  0.0000000000
+  0.0000000000  5.4400000000  0.0000000000
+  0.0000000000  0.0000000000  5.4400000000
 Si
 8
 Direct

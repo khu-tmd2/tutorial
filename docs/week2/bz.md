@@ -111,6 +111,6 @@ SeeK-path는 넣은 구조에서 **primitive cell을 찾아** 그 셀을 기준�
 
 ## 과제
 
-1. a = 5.43 Å인 Si conventional cell의 reciprocal lattice vector 길이 $2\pi/a$를 Å⁻¹ 단위로 구하세요.
+1. a = 5.44 Å인 Si conventional cell의 reciprocal lattice vector 길이 $2\pi/a$를 Å⁻¹ 단위로 구하세요.
 2. Si의 conventional cell을 각 방향으로 두 배 늘린 2×2×2 supercell을 만들면 BZ의 부피는 어떻게 됩니까?
 3. SeeK-path에 Si의 `POSCAR`를 넣고 BZ의 모양이 위 그림의 어느 쪽과 같은지 확인하세요.

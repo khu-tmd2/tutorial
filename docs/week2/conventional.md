@@ -128,11 +128,11 @@ sed -n '6p' DOSCAR         # 바꾼 값 확인
 아래 내용을 `band.gnuplot`으로 저장합니다. `x1`부터 `x5`까지는 자신의 `KLABELS`에 나온 값과 같은지 확인하고, 다르면 고치세요.
 
 ```text
-x1 = 0.818    # X
-x2 = 1.227    # W
-x3 = 1.636    # L
-x4 = 2.639    # Gamma
-x5 = 3.701    # K
+x1 = 0.817    # X
+x2 = 1.225    # W
+x3 = 1.633    # L
+x4 = 2.634    # Gamma
+x5 = 3.695    # K
 
 set ylabel "E - E_F (eV)"
 set xrange [0:x5]
