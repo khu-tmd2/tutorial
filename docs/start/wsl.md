@@ -76,4 +76,4 @@ Ubuntu와 Windows는 폴더가 따로 있지만 서로 볼 수 있습니다.
 
 ## 다음 단계
 
-Ubuntu 터미널이 열리면 [Linux 기초](linux.md)로 넘어갑니다.
+Ubuntu 터미널이 열리면 [도구 준비](tools.md)로 넘어갑니다.

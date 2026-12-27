@@ -14,7 +14,7 @@ VASP로 DFT 계산을 처음 시작하는 연구실 신입생을 위한 튜토�
 
 | 주차 | 주제 | 배우는 것 |
 |---|---|---|
-| 시작하기 | 준비 | DFT 한눈에 보기, [WSL 설치](start/wsl.md), [Linux 기초](start/linux.md), job 제출, 도구 준비 |
+| 시작하기 | 준비 | DFT 한눈에 보기, [WSL 설치](start/wsl.md), [도구 준비](start/tools.md), [Linux 기초](start/linux.md), job 제출 |
 | Week 1 | VASP 기본 (Si) | [입력 파일](week1/inputs.md), [SCF 계산과 결과 확인](week1/scf.md), [DOS 확인하기](week1/dos.md), [k-point 수렴 테스트](week1/kpoints.md) |
 | Week 2 | Si band structure | Brillouin zone, conventional과 primitive cell, band folding |
 | Week 3 | 부피에 따른 energy | EOS fitting, Si I/II/V의 transition pressure |
@@ -35,6 +35,7 @@ VASP로 DFT 계산을 처음 시작하는 연구실 신입생을 위한 튜토�
 :caption: Getting Started
 
 Installing WSL <start/wsl>
+Tools <start/tools>
 Linux Basics <start/linux>
 ```
 
