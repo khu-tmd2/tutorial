@@ -187,7 +187,7 @@ plot "mag.dat" u 1:2 w lp lw 2 pt 7 notitle
 
 ## 다음 단계
 
-다음 페이지에서는 FM BCC가 NM HCP로 바뀌는 압력을 구하고, 부피를 실험과 비교합니다. 네 개의 `EOS_*.dat`를 남겨 두세요.
+[Transition pressure와 DFT의 한계](transition.md)에서는 FM BCC가 NM HCP로 바뀌는 압력을 구하고, 부피를 실험과 비교합니다. 네 개의 `EOS_*.dat`를 남겨 두세요.
 
 ## 과제
 

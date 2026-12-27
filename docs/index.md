@@ -21,7 +21,7 @@ VASP로 DFT 계산을 처음 시작하는 연구실 신입생을 위한 튜토�
 | Week 4 | Structure relaxation | [Relaxation 하는 법](week4/relaxation.md), [셀 모양까지 relax한 EOS](week4/eos.md) |
 | Week 5 | Structure relaxation 2 (MoS2) | [vdW correction과 relaxation](week5/vdw.md), [층간 거리에 따른 band](week5/distance.md) |
 | Week 6 | Spin polarized 계산 (FM) | [NM과 FM의 energy와 magnetic moment](week6/spin.md), [spin별 DOS](week6/dos.md) |
-| Week 7 | Fe EOS | [자성과 구조에 따른 EOS](week7/eos.md), transition pressure와 DFT의 한계 |
+| Week 7 | Fe EOS | [자성과 구조에 따른 EOS](week7/eos.md), [transition pressure와 DFT의 한계](week7/transition.md) |
 | Week 8 | AFM과 DFT+U | MnO의 PDOS와 band gap |
 
 구조 만들기 연습은 정해진 주차 없이 중간중간 해 봅니다.
@@ -96,4 +96,5 @@ Spin-Resolved DOS <week6/dos>
 :caption: Week 7. Fe under Pressure
 
 EOS of Fe <week7/eos>
+Limits of DFT <week7/transition>
 ```
