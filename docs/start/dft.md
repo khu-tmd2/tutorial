@@ -23,7 +23,9 @@ DFT(density functional theory)는 **원자의 종류와 위치**를 넣으면 �
 
 그래도 문제는 남습니다. 전자들이 서로 **Coulomb 상호작용**으로 연결되어 있어서, 전자 하나의 상태가 다른 모든 전자의 영향을 받습니다. 그래서 전자를 하나씩 떼어 풀 수 없고, 모든 전자를 한꺼번에 나타내는 wavefunction이 필요합니다. 이 wavefunction은 전자 $N$개의 위치, 곧 $3N$개의 변수를 가집니다. 예를 들어 Si의 conventional unit cell만 해도 원자가 8개 들어 있고, 원자마다 valence 전자가 4개씩 있어 전자는 모두 32개, 변수는 96개입니다. 이것을 그대로 푸는 것은 사실상 불가능합니다.
 
-DFT는 wavefunction 대신 **전자의 밀도 $n(\mathbf{r})$** 를 씁니다. 전자가 아무리 많아도 변수는 위치 $x, y, z$ 세 개뿐입니다. Hohenberg와 Kohn은 바닥상태의 energy가 이 밀도만으로 정해진다는 것을 증명했습니다. 밀도(density)의 함수(functional)로 energy를 나타내므로 이름이 density functional theory입니다.
+Hohenberg와 Kohn은 바닥상태의 energy가 **전자 밀도 $n(\mathbf{r})$** 만으로 정해진다는 것을 증명했습니다. 전자가 아무리 많아도 밀도의 변수는 위치 $x, y, z$ 세 개뿐이므로, 복잡한 wavefunction 대신 밀도를 다루면 문제가 훨씬 간단해집니다.
+
+이렇게 energy를 밀도(density)의 범함수(functional)로 나타내는 이론이 **Density Functional Theory(DFT, 밀도범함수이론)** 입니다. 범함수는 숫자가 아니라 **함수를 넣으면 숫자가 나오는 것**을 말합니다. 여기서는 함수 $n(\mathbf{r})$을 넣으면 energy가 나옵니다.
 
 ## Kohn-Sham 방정식
 
@@ -65,13 +67,15 @@ PBE는 널리 쓰이지만 잘 맞지 않는 경우도 있습니다.
 
 ## 컴퓨터로 풀기 위한 약속
 
-방정식을 컴퓨터로 풀려면 몇 가지를 더 정해야 합니다. 이것이 VASP 입력 파일에 적는 내용입니다.
+방정식을 컴퓨터로 풀려면 몇 가지를 더 정해야 합니다. 이것이 우리가 배우게 될 VASP [입력 파일](../week1/inputs.md)에 적는 내용입니다.
 
 | 이름 | 하는 일 | 파일 |
 |---|---|---|
-| Pseudopotential | 결합에 거의 참여하지 않는 안쪽 전자를 원자핵과 묶어 간단하게 만듭니다. | `POTCAR` |
+| [Pseudopotential](https://en.wikipedia.org/wiki/Pseudopotential) | 결합에 거의 참여하지 않는 안쪽 전자를 간단하게 다룹니다. | `POTCAR` |
 | Plane wave와 `ENCUT` | Wavefunction을 plane wave의 합으로 나타냅니다. `ENCUT`가 클수록 plane wave를 더 많이 씁니다. | `INCAR` |
 | K-point | 결정은 같은 셀이 끝없이 반복됩니다. 이때 필요한 Brillouin zone의 적분을 몇 개의 점으로 대신합니다. | `KPOINTS` |
+
+모든 전자를 그대로 다루는 **full potential** 방법으로 풀 수도 있습니다. 하지만 안쪽 전자는 결합에 거의 참여하지 않으므로, 원자핵과 묶어서 간단하게 다루는 **pseudopotential** 방법도 있습니다. 계산할 전자가 줄어들어 훨씬 빠릅니다. VASP는 이렇게 안쪽 전자를 간단하게 다루는 쪽을 택하며, 그중 PAW(projector augmented wave)라는 방법을 씁니다.
 
 `ENCUT`와 k-point는 늘릴수록 정확해지지만 오래 걸립니다. 그래서 결과가 더 변하지 않는 값을 찾는 [수렴 테스트](../week1/kpoints.md)를 합니다.
 
