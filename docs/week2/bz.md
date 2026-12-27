@@ -24,7 +24,9 @@ $$
 $\mathbf{b}_2$와 $\mathbf{b}_3$도 순서를 바꿔 같은 방법으로 구합니다. 한 변이 $a$인 cubic cell이면 간단히 $b = 2\pi/a$입니다.
 
 :::{important}
-**셀이 커지면 reciprocal space에서는 작아집니다.** 긴 방향의 k-point를 적게 써도 되는 이유가 이것입니다.
+**셀이 커지면 reciprocal space에서는 작아집니다.** 길이가 $a$의 역수($1/a$)에 비례하기 때문입니다. 그래서 이름도 "역수의"라는 뜻인 reciprocal을 써서 **reciprocal space(역격자 공간)** 라고 합니다.
+
+긴 방향의 k-point를 적게 써도 되는 이유도 이것입니다.
 :::
 
 ## 3. Brillouin zone
@@ -54,9 +56,11 @@ Si의 conventional cell과 primitive cell의 BZ. 오른쪽의 점선은 왼쪽�
 :::{important}
 **Band를 그리기 전에 어떤 셀을 쓰고 있는지 항상 먼저 생각하세요.**
 
-자연은 unit cell을 신경 쓰지 않습니다. Unit cell은 사람이 결정을 다루기 쉽게 정한 것이고, 어떤 셀로 나타내도 Si는 같은 Si입니다. 하지만 band structure는 그 셀이 만드는 BZ 위에 그리므로 **셀을 바꾸면 band의 모양도 달라집니다**.
+자연은 unit cell을 신경 쓰지 않습니다. Unit cell은 사람이 결정을 다루기 쉽게 정한 것입니다. 어떤 셀로 나타내도 Si는 같은 Si이지만, band structure는 그 셀이 만드는 BZ 위에 그리므로 셀을 바꾸면 band의 모양도 달라집니다.
 
-그래서 내 band가 논문과 다르다고 해서 꼭 계산이 틀린 것은 아닙니다. 같은 물질을 다른 셀로 나타낸 것일 수 있습니다. VASP는 넣은 셀을 그대로 계산하며, 더 작은 primitive cell이 있어도 알려 주거나 바꿔 주지 않습니다. 확인하는 것은 계산하는 사람의 몫입니다.
+Band의 수도 달라집니다. Unit cell 안에 원자가 많을수록 전자가 많아지고, 그만큼 band도 많아집니다. Si에서 전자가 채워진 band는 primitive cell(원자 2개)이면 4개, conventional cell(원자 8개)이면 16개입니다.
+
+그래서 내 band가 논문과 다르다고 해서 꼭 계산이 틀린 것은 아닙니다. 같은 물질을 다른 셀로 나타낸 것일 수 있습니다.
 :::
 
 ## 4. High-symmetry point와 k-path
@@ -103,10 +107,6 @@ BZ 그림, 추천 경로(Suggested path), high-symmetry point의 좌표가 나�
 
 :::{warning}
 SeeK-path는 넣은 구조에서 **primitive cell을 찾아** 그 셀을 기준으로 경로와 좌표를 알려 줍니다. Si의 conventional cell을 넣어도 primitive cell의 결과가 나옵니다. 이 좌표를 conventional cell의 계산에 그대로 쓰면 엉뚱한 k를 계산하게 됩니다.
-:::
-
-:::{important}
-발표하지 않은 연구의 구조는 외부 웹사이트에 올리기 전에 선배나 교수님과 상의하세요.
 :::
 
 ## 과제
