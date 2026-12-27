@@ -192,7 +192,7 @@ Si(diamond)의 부피에 따른 energy와 Birch-Murnaghan fitting
 
 ## 다음 단계
 
-[Si I, II, V와 transition pressure](transition.md)에서 다른 구조의 EOS와 비교합니다.
+[Si I, II, VII과 transition pressure](transition.md)에서 다른 구조의 EOS와 비교합니다.
 
 ## 과제
 
