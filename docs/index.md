@@ -20,7 +20,7 @@ VASP로 DFT 계산을 처음 시작하는 연구실 신입생을 위한 튜토�
 | Week 3 | 부피에 따른 energy | [EOS fitting](week3/eos.md), [Si I/II/VII의 transition pressure](week3/transition.md) |
 | Week 4 | Structure relaxation | [Relaxation 하는 법](week4/relaxation.md), [셀 모양까지 relax한 EOS](week4/eos.md) |
 | Week 5 | Structure relaxation 2 (MoS2) | [vdW correction과 relaxation](week5/vdw.md), [층간 거리에 따른 band](week5/distance.md) |
-| Week 6 | Spin polarized 계산 (FM) | BCC Fe의 energy, DOS, magnetic moment |
+| Week 6 | Spin polarized 계산 (FM) | [NM과 FM의 energy와 magnetic moment](week6/spin.md), spin별 DOS |
 | Week 7 | Fe EOS | BCC, FCC, HCP 비교와 transition pressure |
 | Week 8 | AFM과 DFT+U | MnO의 PDOS와 band gap |
 
@@ -81,4 +81,11 @@ EOS with Relaxation <week4/eos>
 
 vdW Correction <week5/vdw>
 Band vs. Layer Distance <week5/distance>
+```
+
+```{toctree}
+:hidden:
+:caption: Week 6. Spin-Polarized Calculation
+
+Nonmagnetic vs. Ferromagnetic <week6/spin>
 ```
