@@ -144,6 +144,7 @@ ENCUT  = 500         # plane wave cut-off (eV)
 PREC   = Accurate
 EDIFF  = 1E-5        # electronic step 수렴 기준 (eV)
 ISMEAR = -5          # tetrahedron method
+NEDOS  = 2000        # DOS를 나타낼 energy 점의 수
 LWAVE  = .FALSE.     # WAVECAR를 저장하지 않음
 ```
 
@@ -155,6 +156,7 @@ LWAVE  = .FALSE.     # WAVECAR를 저장하지 않음
 | `ENCUT` | Plane wave의 최대 kinetic energy. 클수록 정확하지만 오래 걸립니다. |
 | `EDIFF` | Electronic step 사이의 energy 변화가 이 값보다 작아지면 멈춥니다. |
 | `ISMEAR` | 전자가 band를 채우는 방식을 다루는 방법. `-5`는 반도체와 절연체, 그리고 정확한 total energy나 DOS 계산에 씁니다. |
+| `NEDOS` | DOS를 나타낼 energy 점의 수. 적지 않으면 301이라 곡선이 거칠게 보입니다. |
 | `LWAVE` | `WAVECAR`는 용량이 크므로 필요할 때만 저장합니다. |
 
 `ENCUT`는 생략할 수 있지만 **항상 직접 적으세요**. 생략하면 `POTCAR`에 따라 값이 달라져서 계산끼리 비교하기 어렵습니다. `POTCAR`에 있는 `ENMAX` 중 가장 큰 값보다 크게 정합니다.

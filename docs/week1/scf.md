@@ -47,7 +47,7 @@ qstat             # 상태 확인
 | `OSZICAR` | Electronic step마다의 energy. 수렴 과정을 볼 때 씁니다. |
 | `OUTCAR` | 계산의 자세한 기록. Total energy, Fermi energy, 계산 시간 등 |
 | `CHGCAR` | 수렴한 charge density. Band 계산에 씁니다(Week 2). |
-| `DOSCAR` | Density of states |
+| `DOSCAR` | Density of states(DOS). [DOS 확인하기](dos.md)에서 씁니다. |
 | `EIGENVAL` | 각 k-point에서 band의 energy |
 | `IBZKPT` | 계산에 쓰인 k-point와 weight |
 
@@ -124,11 +124,11 @@ Total energy는 값 하나만으로는 의미가 거의 없습니다. 기준이 
 grep E-fermi OUTCAR
 ```
 
-DOS나 band를 그릴 때 이 값을 energy의 0으로 잡는 경우가 많습니다. Week 1의 DOS와 Week 2의 band에서 사용합니다.
+4 4 4 mesh에서는 약 5.784 eV입니다. DOS나 band를 그릴 때 이 값을 energy의 0으로 잡는 경우가 많습니다.
 
 ## 다음 단계
 
-4 4 4 mesh에서 energy를 얻었지만, k-point가 충분한지는 아직 모릅니다. [K-point 수렴 테스트](kpoints.md)에서 확인합니다.
+같은 폴더에 생긴 `DOSCAR`로 [DOS를 확인](dos.md)합니다.
 
 ## 과제
 

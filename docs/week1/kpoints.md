@@ -28,6 +28,7 @@ ENCUT  = 500         # plane wave cut-off (eV)
 PREC   = Accurate
 EDIFF  = 1E-5        # electronic step 수렴 기준 (eV)
 ISMEAR = -5          # tetrahedron method
+NEDOS  = 2000        # DOS를 나타낼 energy 점의 수
 LWAVE  = .FALSE.     # WAVECAR를 저장하지 않음
 ```
 
