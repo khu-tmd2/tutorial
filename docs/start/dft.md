@@ -75,7 +75,9 @@ PBE는 널리 쓰이지만 잘 맞지 않는 경우도 있습니다.
 | Plane wave와 `ENCUT` | Wavefunction을 plane wave의 합으로 나타냅니다. `ENCUT`가 클수록 plane wave를 더 많이 씁니다. | `INCAR` |
 | K-point | 결정은 같은 셀이 끝없이 반복됩니다. 이때 필요한 Brillouin zone의 적분을 몇 개의 점으로 대신합니다. | `KPOINTS` |
 
-모든 전자를 그대로 다루는 **full potential** 방법으로 풀 수도 있습니다. 하지만 안쪽 전자는 결합에 거의 참여하지 않으므로, 원자핵과 묶어서 간단하게 다루는 **pseudopotential** 방법도 있습니다. 계산할 전자가 줄어들어 훨씬 빠릅니다. VASP는 이렇게 안쪽 전자를 간단하게 다루는 쪽을 택하며, 그중 PAW(projector augmented wave)라는 방법을 씁니다.
+:::{note}
+모든 전자를 그대로 다루는 **full potential** 방법으로 풀 수도 있습니다(예: WIEN2k). 하지만 안쪽 전자는 결합에 거의 참여하지 않으므로, 원자핵과 묶어서 간단하게 다루는 **pseudopotential** 방법도 있습니다. 계산할 전자가 줄어들어 훨씬 빠릅니다. VASP는 이렇게 안쪽 전자를 간단하게 다루는 쪽을 택하며, 그중 PAW(projector augmented wave)라는 방법을 씁니다.
+:::
 
 `ENCUT`와 k-point는 늘릴수록 정확해지지만 오래 걸립니다. 그래서 결과가 더 변하지 않는 값을 찾는 [수렴 테스트](../week1/kpoints.md)를 합니다.
 

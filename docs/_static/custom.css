@@ -2,3 +2,12 @@
 .rst-content { word-break: keep-all; overflow-wrap: break-word; }
 .wy-table-responsive table td,
 .wy-table-responsive table th { white-space: normal; }
+
+/* 본문은 양쪽 끝을 맞춘다. 표와 그림 설명, 좁은 화면(휴대전화)은 왼쪽 정렬을 유지한다 */
+@media (min-width: 769px) {
+  .rst-content p,
+  .rst-content li { text-align: justify; }
+  .rst-content table p,
+  .rst-content table li,
+  .rst-content figcaption p { text-align: left; }
+}
