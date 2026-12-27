@@ -26,7 +26,7 @@ $$
 자성 물질은 원자의 moment가 늘어선 방식에 따라 나눕니다.
 
 - **Ferromagnetic(FM)**: 모든 원자의 moment가 같은 방향입니다. Fe가 그렇습니다.
-- **Antiferromagnetic(AFM)**: 이웃한 원자의 moment가 서로 반대 방향이라 전체를 더하면 0입니다. 8장에서 다룹니다.
+- **Antiferromagnetic(AFM)**: 이웃한 원자의 moment가 서로 반대 방향이라 전체를 더하면 0입니다. [8장](../week8/afm.md)에서 다룹니다.
 
 :::{important}
 **Nonmagnetic(NM)과 paramagnetic(PM)은 다릅니다.** NM은 원자마다 moment가 아예 **없는** 상태입니다. 온도가 높아 자성을 잃은 Fe는 원자마다 moment가 남아 있고 방향만 제각각인 PM입니다. NM 계산은 자성이 얼마나 중요한지 알아보기 위한 비교 대상입니다.

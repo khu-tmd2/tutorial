@@ -91,7 +91,7 @@ d 전자나 f 전자가 있는 물질을 계산할 때는 correlation이 중요�
 
 ## 다음 단계
 
-8장에서는 correlation이 더 강한 MnO를 다룹니다. DFT로는 band gap이 너무 작게 나오는 것을 확인하고, 간단히 보완하는 방법인 DFT+U를 배웁니다.
+[8장](../week8/afm.md)에서는 correlation이 더 강한 MnO를 다룹니다. DFT로는 band gap이 너무 작게 나오는 것을 확인하고, 간단히 보완하는 방법인 DFT+U를 배웁니다.
 
 ## 과제
 
