@@ -1,8 +1,9 @@
-# 저장소가 Private인 동안 자동 배포되지 않도록 수동 실행만 켜 둔다.
-# 공개한 뒤에는 on: 아래에 push(branches: [main])를 추가한다.
+# main에 푸시하면 사이트가 자동으로 배포된다. Actions 화면에서 수동으로 실행할 수도 있다.
 name: Deploy docs
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
