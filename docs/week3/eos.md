@@ -190,6 +190,10 @@ Si(diamond)의 부피에 따른 energy와 Birch-Murnaghan fitting
 3. **곡선이 모든 점을 매끄럽게 지나는가?** 한 점만 크게 벗어나 있으면 그 계산이 수렴하지 않았거나 값을 잘못 옮겼을 수 있습니다.
 :::
 
+## 다음 단계
+
+[Si I, II, V와 transition pressure](transition.md)에서 다른 구조의 EOS와 비교합니다.
+
 ## 과제
 
 1. Si의 EOS 곡선을 그리고 $V_0$, $E_0$, $B$를 구해 실험값과 비교하세요. $V_0$에서 lattice constant도 계산해 보세요.
