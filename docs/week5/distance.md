@@ -2,7 +2,7 @@
 
 **목표**: MoS2의 층을 점점 벌리면서 band를 그려, band gap이 indirect에서 direct로 바뀌는 것을 확인합니다.
 
-**준비물**: [앞 페이지](vdw.md)의 MoS2 입력 파일, [Week 2](../week2/conventional.md)의 band 계산 방법
+**준비물**: [앞 페이지](vdw.md)의 MoS2 입력 파일, [2장](../week2/conventional.md)의 band 계산 방법
 
 ## 1. 계산하기 전에 예상하기
 
@@ -107,7 +107,7 @@ Monolayer의 `KPOINTS`에서는 mesh를 `12 12 1`로 씁니다. c 방향을 1로
 다섯 구조를 모두 같은 방법으로 계산합니다. **Relaxation은 하지 않습니다.** Relaxation을 하면 벌려 놓은 층이 다시 움직여, 정한 거리에서의 band를 볼 수 없습니다.
 
 1. **SCF**: 앞 페이지의 `INCAR`에서 `IBRION`, `NSW`, `POTIM`, `ISIF`, `EDIFFG`를 지우고 계산합니다.
-2. **Band**: [Week 2](../week2/conventional.md)의 1번부터 5번까지를 그대로 합니다. `KPOINTS`에는 아래 경로를 씁니다.
+2. **Band**: [2장](../week2/conventional.md)의 1번부터 5번까지를 그대로 합니다. `KPOINTS`에는 아래 경로를 씁니다.
 
 ```text
 MoS2 band
@@ -188,7 +188,7 @@ plot "BAND.dat" u 1:($2-vbm) w l lw 2 lc rgb "blue" notitle
 
 **Monolayer는 기준이 됩니다.** 층이 충분히 멀어지면 band는 monolayer와 같아져야 합니다.
 
-벌린 구조에는 층이 두 개 있으므로 band의 수도 monolayer의 두 배입니다. 층이 멀어질수록 두 개씩 가까워지다가, 결국 겹쳐서 한 개처럼 보입니다. 셀이 커지면 band의 수가 늘어나는 것은 [Week 2](../week2/primitive.md)에서 본 것과 같습니다.
+벌린 구조에는 층이 두 개 있으므로 band의 수도 monolayer의 두 배입니다. 층이 멀어질수록 두 개씩 가까워지다가, 결국 겹쳐서 한 개처럼 보입니다. 셀이 커지면 band의 수가 늘어나는 것은 [2장](../week2/primitive.md)에서 본 것과 같습니다.
 
 :::{important}
 **가장 멀리 벌린 구조의 band가 monolayer와 많이 다르다면 구조부터 의심하세요.** Γ에서 가장 높은 두 valence band가 여전히 크게 벌어져 있다면, 두 간격 중 한쪽이 벌어지지 않고 두 층이 붙어 있을 수 있습니다. 2번의 명령으로 간격을 다시 재 보세요.

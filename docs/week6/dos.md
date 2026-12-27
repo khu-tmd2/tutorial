@@ -4,7 +4,7 @@
 
 **준비물**: [앞 페이지](spin.md)에서 끝낸 `NM`과 `FM` 폴더, VASPKIT, gnuplot
 
-새로 돌릴 계산은 없습니다. 앞에서 얻은 `DOSCAR`를 씁니다. DOS를 그리는 기본 방법은 [Week 1](../week1/dos.md)에 있습니다.
+새로 돌릴 계산은 없습니다. 앞에서 얻은 `DOSCAR`를 씁니다. DOS를 그리는 기본 방법은 [1장](../week1/dos.md)에 있습니다.
 
 ## 1. 계산하기 전에 예상하기
 
@@ -33,7 +33,7 @@ head -8 FM/DOSCAR
 | 4 | | Up integrated DOS |
 | 5 | | Dn integrated DOS |
 
-6번 줄은 Week 1과 같습니다. 네 번째 숫자가 Fermi energy입니다.
+6번 줄은 1장과 같습니다. 네 번째 숫자가 Fermi energy입니다.
 
 :::{important}
 NM의 DOS는 up과 dn을 **합한** 값입니다. FM의 up이나 dn 하나와 비교하려면 2로 나눠야 합니다.
@@ -129,7 +129,7 @@ Fe는 이 조건을 만족합니다. 전자가 옮겨 간 뒤에는 up의 DOS는
 
 ## 다음 단계
 
-[Week 7](../week7/eos.md)에서는 Fe의 부피를 바꿔 가며 NM과 FM, 그리고 BCC, FCC, HCP를 비교합니다.
+[7장](../week7/eos.md)에서는 Fe의 부피를 바꿔 가며 NM과 FM, 그리고 BCC, FCC, HCP를 비교합니다.
 
 ## 과제
 

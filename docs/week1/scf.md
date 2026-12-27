@@ -46,7 +46,7 @@ qstat             # 상태 확인
 |---|---|
 | `OSZICAR` | Electronic step마다의 energy. 수렴 과정을 볼 때 씁니다. |
 | `OUTCAR` | 계산의 자세한 기록. Total energy, Fermi energy, 계산 시간 등 |
-| `CHGCAR` | 수렴한 charge density. Band 계산에 씁니다(Week 2). |
+| `CHGCAR` | 수렴한 charge density. Band 계산에 씁니다(2장). |
 | `DOSCAR` | Density of states(DOS). [DOS 확인하기](dos.md)에서 씁니다. |
 | `EIGENVAL` | 각 k-point에서 band의 energy |
 | `IBZKPT` | 계산에 쓰인 k-point와 weight |

@@ -50,7 +50,7 @@ Gamma
 | Conventional cell | 8 | Total energy ÷ 8 |
 | Primitive cell | 2 | Total energy ÷ 2 |
 
-두 값은 거의 같아야 합니다. Week 1의 9 9 9 결과로는 -43.38832 ÷ 8 = -5.42354 eV/atom입니다.
+두 값은 거의 같아야 합니다. 1장의 9 9 9 결과로는 -43.38832 ÷ 8 = -5.42354 eV/atom입니다.
 
 [DOS](../week1/dos.md)도 원자당으로 바꿔 겹쳐 그려 봅니다. `Si`는 conventional cell의 SCF 폴더 이름으로 바꾸세요.
 

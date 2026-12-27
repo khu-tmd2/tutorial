@@ -2,7 +2,7 @@
 
 **목표**: Brillouin zone(BZ)이 무엇인지 이해하고, band structure의 가로축에 나오는 Γ, X, L 같은 글자의 뜻을 익힙니다.
 
-**준비물**: [Week 1](../week1/inputs.md)에서 쓴 Si
+**준비물**: [1장](../week1/inputs.md)에서 쓴 Si
 
 ## 1. Band structure는 무엇을 그린 것인가
 
@@ -51,7 +51,7 @@ Si의 conventional cell과 primitive cell의 BZ. 오른쪽의 점선은 왼쪽�
 | BZ의 모양 | 정육면체 | 깎인 팔면체 |
 | BZ의 부피 | $(2\pi/a)^3$ | $4\,(2\pi/a)^3$ |
 
-셀이 4배 작아지면 BZ는 4배 커집니다. 이 차이가 이번 주의 핵심입니다.
+셀이 4배 작아지면 BZ는 4배 커집니다. 이 차이가 이번 장의 핵심입니다.
 
 :::{important}
 **Band를 그리기 전에 어떤 셀을 쓰고 있는지 항상 먼저 생각하세요.**
@@ -91,7 +91,7 @@ BZ 안의 모든 k를 그림 한 장에 그릴 수는 없습니다. 그래서 �
 |---|---|---|
 | k-point의 위치 | BZ 전체에 고르게 | High-symmetry point를 잇는 선 위 |
 | 쓰는 곳 | SCF, total energy, DOS | Band structure |
-| 배운 곳 | [K-point 수렴 테스트](../week1/kpoints.md) | Week 2 |
+| 배운 곳 | [K-point 수렴 테스트](../week1/kpoints.md) | 2장 |
 
 K-path는 BZ의 일부만 지나므로 total energy나 charge density를 구하는 데는 쓸 수 없습니다. 그래서 band는 **먼저 k-mesh로 SCF 계산을 하고, 그 charge density를 고정한 채** k-path 위에서 다시 계산합니다.
 

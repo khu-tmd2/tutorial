@@ -2,7 +2,7 @@
 
 **목표**: vdW correction을 넣었을 때와 넣지 않았을 때 MoS2의 구조를 각각 구해 실험과 비교합니다.
 
-**준비물**: Mo와 S의 `POTCAR`, [Week 4](../week4/relaxation.md)의 relaxation용 `INCAR`
+**준비물**: Mo와 S의 `POTCAR`, [4장](../week4/relaxation.md)의 relaxation용 `INCAR`
 
 ## MoS2는 층으로 된 물질이다
 
@@ -164,7 +164,7 @@ grep -A 1 "length of vectors" OUTCAR | tail -1
 
 1. a, c, 층간 거리, 층의 두께 중 `IVDW`에 따라 많이 달라진 것과 거의 그대로인 것은 무엇입니까? 층 안과 층 사이의 결합을 떠올려 설명해 보세요.
 2. 실험과 더 가까운 쪽은 어느 것입니까? a만 보고 판단했다면 결론이 달라졌을까요?
-3. [Week 4의 Si](../week4/eos.md)와 비교하면 relaxation으로 구조가 얼마나 변했습니까? 두 물질은 무엇이 다릅니까?
+3. [4장의 Si](../week4/eos.md)와 비교하면 relaxation으로 구조가 얼마나 변했습니까? 두 물질은 무엇이 다릅니까?
 
 ## 다음 단계
 

@@ -1,12 +1,12 @@
 # Conventional Cell의 Band
 
-**목표**: Week 1에서 계산한 Si conventional cell(원자 8개)로 band structure를 그리고, reference와 비교합니다.
+**목표**: 1장에서 계산한 Si conventional cell(원자 8개)로 band structure를 그리고, reference와 비교합니다.
 
 **준비물**: k-point가 충분히 수렴한 Si의 SCF 계산 폴더([K-point 수렴 테스트](../week1/kpoints.md)에서 고른 mesh), VASPKIT, gnuplot
 
 Band 계산은 두 단계로 합니다.
 
-1. **SCF 계산**: k-mesh로 charge density를 구합니다. Week 1에서 이미 했습니다.
+1. **SCF 계산**: k-mesh로 charge density를 구합니다. 1장에서 이미 했습니다.
 2. **Band 계산**: 그 charge density를 고정하고, k-path 위에서 energy만 구합니다.
 
 ## 1. band 폴더 만들기

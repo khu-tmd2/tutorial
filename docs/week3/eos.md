@@ -2,7 +2,7 @@
 
 **목표**: Si의 부피를 조금씩 바꿔 가며 energy를 계산하고, equation of state(EOS)로 fitting해 equilibrium volume과 bulk modulus를 구합니다.
 
-**준비물**: Week 1의 Si conventional cell(원자 8개) 입력 파일과 수렴한 k-mesh, Python
+**준비물**: 1장의 Si conventional cell(원자 8개) 입력 파일과 수렴한 k-mesh, Python
 
 ## EOS란
 

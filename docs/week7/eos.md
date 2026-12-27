@@ -2,9 +2,9 @@
 
 **목표**: Fe의 세 가지 구조(BCC, FCC, HCP)와 자성(NM, FM)에 따른 EOS를 구해, 압력이 없을 때 가장 안정한 상태를 찾습니다.
 
-**준비물**: `volume.py`, `EOS3.py`([Week 3](../week3/eos.md)), relaxation용 `INCAR`([Week 4](../week4/eos.md)), BCC Fe의 NM과 FM 입력 파일([Week 6](../week6/spin.md))
+**준비물**: `volume.py`, `EOS3.py`([3장](../week3/eos.md)), relaxation용 `INCAR`([4장](../week4/eos.md)), BCC Fe의 NM과 FM 입력 파일([6장](../week6/spin.md))
 
-Week 3에서는 구조만 바꿔 가며 비교했습니다. Fe에서는 **구조와 자성을 함께** 생각해야 합니다. 이번에 비교할 것은 네 가지입니다.
+3장에서는 구조만 바꿔 가며 비교했습니다. Fe에서는 **구조와 자성을 함께** 생각해야 합니다. 이번에 비교할 것은 네 가지입니다.
 
 | 이름 | 구조 | 자성 | 폴더 |
 |---|---|---|---|
@@ -23,7 +23,7 @@ FCC와 HCP Fe도 자성을 가질 수 있고, 실제 자성은 단순한 FM보�
 
 ## 1. 구조 준비하기
 
-BCC는 Week 6에서 쓴 `POSCAR`(원자 2개, a = 2.87 Å)를 그대로 씁니다. FCC와 HCP는 아래와 같이 만듭니다. Materials Project의 [mp-13(BCC)](https://next-gen.materialsproject.org/materials/mp-13), [mp-150(FCC)](https://next-gen.materialsproject.org/materials/mp-150), [mp-136(HCP)](https://next-gen.materialsproject.org/materials/mp-136)과 비교해 보세요.
+BCC는 6장에서 쓴 `POSCAR`(원자 2개, a = 2.87 Å)를 그대로 씁니다. FCC와 HCP는 아래와 같이 만듭니다. Materials Project의 [mp-13(BCC)](https://next-gen.materialsproject.org/materials/mp-13), [mp-150(FCC)](https://next-gen.materialsproject.org/materials/mp-150), [mp-136(HCP)](https://next-gen.materialsproject.org/materials/mp-136)과 비교해 보세요.
 
 **FCC** (conventional cell, 원자 4개)
 
@@ -61,7 +61,7 @@ VESTA로 열어 세 구조를 살펴보세요. 원자 하나에 가장 가까운
 
 ## 2. 계산 조건 맞추기
 
-네 가지를 서로 비교하므로 `POTCAR`, `ENCUT`, `GGA`, `PREC`, `EDIFF`는 **모두 똑같이** 맞춥니다. K-point는 Week 3처럼 촘촘한 정도를 맞춥니다. 아래는 시작값이고, 수렴을 확인하고 씁니다.
+네 가지를 서로 비교하므로 `POTCAR`, `ENCUT`, `GGA`, `PREC`, `EDIFF`는 **모두 똑같이** 맞춥니다. K-point는 3장처럼 촘촘한 정도를 맞춥니다. 아래는 시작값이고, 수렴을 확인하고 씁니다.
 
 | 구조 | `KPOINTS` | 부피 변화 (%) |
 |---|---|---|
@@ -72,7 +72,7 @@ VESTA로 열어 세 구조를 살펴보세요. 원자 하나에 가장 가까운
 
 모두 9개씩입니다. 각 폴더에서 `volume.py`로 `POSCAR_vol_*`를 만듭니다. 부피의 범위가 서로 다른 것은 최소점의 위치가 다르기 때문입니다. 계산한 뒤 최소점이 범위의 가운데 근처에 없으면 범위를 옮깁니다.
 
-`INCAR`는 Week 6의 것을 씁니다. `BCC_FM`에만 아래 두 줄이 있고, 나머지 셋에는 없습니다.
+`INCAR`는 6장의 것을 씁니다. `BCC_FM`에만 아래 두 줄이 있고, 나머지 셋에는 없습니다.
 
 ```text
 ISPIN  = 2
@@ -83,7 +83,7 @@ MAGMOM = 2*3.0
 
 ### BCC와 FCC
 
-[Week 3](../week3/eos.md)처럼 `vjob`에서 부피마다 SCF를 합니다. Moment도 읽어야 하므로 `OSZICAR`까지 따로 남깁니다. 아래는 `BCC_FM`의 예이고, 다른 폴더에서는 부피 목록을 바꿉니다. `mpiexec`가 있는 줄은 **자신의 `vjob`에 있던 것을 그대로** 쓰세요.
+[3장](../week3/eos.md)처럼 `vjob`에서 부피마다 SCF를 합니다. Moment도 읽어야 하므로 `OSZICAR`까지 따로 남깁니다. 아래는 `BCC_FM`의 예이고, 다른 폴더에서는 부피 목록을 바꿉니다. `mpiexec`가 있는 줄은 **자신의 `vjob`에 있던 것을 그대로** 쓰세요.
 
 ```bash
 for i in -18.0 -15.0 -12.0 -9.0 -6.0 -3.0 0.0 3.0 6.0
@@ -97,13 +97,13 @@ done
 
 ### HCP
 
-HCP는 부피가 같아도 c/a가 달라질 수 있습니다. [Week 4](../week4/eos.md)와 같이 부피마다 `ISIF = 4`로 relaxation을 한 뒤 SCF를 한 번 더 합니다. Relaxation에는 `ISMEAR = 1`, `SIGMA = 0.2`를 씁니다.
+HCP는 부피가 같아도 c/a가 달라질 수 있습니다. [4장](../week4/eos.md)와 같이 부피마다 `ISIF = 4`로 relaxation을 한 뒤 SCF를 한 번 더 합니다. Relaxation에는 `ISMEAR = 1`, `SIGMA = 0.2`를 씁니다.
 
-BCC와 FCC는 왜 relaxation을 하지 않아도 될까요? Week 4에서 배운 것을 떠올려 답해 보세요.
+BCC와 FCC는 왜 relaxation을 하지 않아도 될까요? 4장에서 배운 것을 떠올려 답해 보세요.
 
 ### 결과 모으기
 
-각 폴더에서 Week 3의 3번처럼 `EV.dat`를 만들고 `EOS3.py`로 fitting합니다. `EOS.in`에 적는 **원자 수**는 BCC와 HCP가 2, FCC가 4입니다.
+각 폴더에서 3장의 3번처럼 `EV.dat`를 만들고 `EOS3.py`로 fitting합니다. `EOS.in`에 적는 **원자 수**는 BCC와 HCP가 2, FCC가 4입니다.
 
 ```bash
 cp BCC_FM/EOS.dat EOS_BCC_FM.dat
@@ -152,7 +152,7 @@ Fitting 결과를 표로 정리합니다.
 :::{important}
 **자성이 있는 물질은 구조만 비교하면 안 됩니다.** Fe를 NM으로만 계산하면 실제와 다른 구조가 가장 안정하다고 나옵니다. FM을 넣어야 실제처럼 BCC가 가장 안정해집니다.
 
-자성 구조는 FM만 있는 것이 아닙니다. Week 8에서 배울 AFM처럼 여러 가지가 가능하고, 같은 결정 구조라도 **자성 구조에 따라 energy가 달라집니다.**
+자성 구조는 FM만 있는 것이 아닙니다. 8장에서 배울 AFM처럼 여러 가지가 가능하고, 같은 결정 구조라도 **자성 구조에 따라 energy가 달라집니다.**
 :::
 
 ### 생각해 봅시다
@@ -179,7 +179,7 @@ set ylabel "Magnetic moment ({/Symbol m}_B/atom)"
 plot "mag.dat" u 1:2 w lp lw 2 pt 7 notitle
 ```
 
-부피가 줄어들면 moment는 어떻게 변합니까? 원자가 가까워지면 이웃한 원자의 d 상태가 더 많이 겹쳐 band의 폭이 넓어집니다. 그러면 Fermi level의 DOS는 커질까요, 작아질까요? [Week 6의 Stoner criterion](../week6/dos.md)과 연결해 설명해 보세요.
+부피가 줄어들면 moment는 어떻게 변합니까? 원자가 가까워지면 이웃한 원자의 d 상태가 더 많이 겹쳐 band의 폭이 넓어집니다. 그러면 Fermi level의 DOS는 커질까요, 작아질까요? [6장의 Stoner criterion](../week6/dos.md)과 연결해 설명해 보세요.
 
 :::{warning}
 `mag=`이 **갑자기 0 가까이로** 떨어진 부피가 있다면 그 점은 FM이 아니라 NM을 계산한 것입니다. FM의 fitting에 섞으면 안 됩니다. `MAGMOM`을 더 크게 주어 다시 계산해 보고, 그래도 0이면 fitting에서 뺍니다.

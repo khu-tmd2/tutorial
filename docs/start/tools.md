@@ -17,7 +17,7 @@
 3. 받은 파일의 **압축을 풉니다**. 따로 설치하는 과정은 없습니다.
 4. 압축을 푼 폴더에서 `VESTA.exe`를 실행합니다.
 
-VESTA 창이 열리면 준비가 끝났습니다. 구조를 만드는 방법은 Week 1의 [입력 파일](../week1/inputs.md)에서 배웁니다.
+VESTA 창이 열리면 준비가 끝났습니다. 구조를 만드는 방법은 1장의 [입력 파일](../week1/inputs.md)에서 배웁니다.
 
 :::{note}
 압축을 풀지 않고 zip 파일 안에서 바로 실행하면 제대로 열리지 않을 수 있습니다.
@@ -138,11 +138,11 @@ explorer.exe .
 
 ## 4. VASPKIT
 
-VASPKIT은 VASP 결과에서 DOS나 band 데이터를 뽑아 주는 프로그램입니다. VASP 결과가 있는 서버에서 `vaspkit`을 입력해 실행합니다. 지금 설치할 것은 없고, 사용법은 Week 1의 [DOS 확인하기](../week1/dos.md)에서 배웁니다.
+VASPKIT은 VASP 결과에서 DOS나 band 데이터를 뽑아 주는 프로그램입니다. VASP 결과가 있는 서버에서 `vaspkit`을 입력해 실행합니다. 지금 설치할 것은 없고, 사용법은 1장의 [DOS 확인하기](../week1/dos.md)에서 배웁니다.
 
 ## 다음 단계
 
-Week 1의 [입력 파일](../week1/inputs.md)에서 VESTA로 구조를 만듭니다.
+1장의 [입력 파일](../week1/inputs.md)에서 VESTA로 구조를 만듭니다.
 
 ## 과제
 

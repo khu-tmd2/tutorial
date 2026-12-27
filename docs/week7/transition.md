@@ -2,11 +2,11 @@
 
 **목표**: Fe가 FM BCC에서 NM HCP로 바뀌는 압력을 구하고, 부피를 실험과 비교해 DFT가 무엇을 놓치는지 알아봅니다.
 
-**준비물**: [앞 페이지](eos.md)의 `EOS_BCC_FM.dat`와 `EOS_HCP_NM.dat`, [Week 3](../week3/transition.md)의 `hdiff.py`
+**준비물**: [앞 페이지](eos.md)의 `EOS_BCC_FM.dat`와 `EOS_HCP_NM.dat`, [3장](../week3/transition.md)의 `hdiff.py`
 
 ## 1. Transition pressure 구하기
 
-Fe를 누르면 ferromagnetic BCC에서 HCP로 바뀌고, 자성도 함께 사라집니다. Week 3과 같은 방법으로 두 상태의 enthalpy가 같아지는 압력을 찾습니다.
+Fe를 누르면 ferromagnetic BCC에서 HCP로 바뀌고, 자성도 함께 사라집니다. 3장과 같은 방법으로 두 상태의 enthalpy가 같아지는 압력을 찾습니다.
 
 `hdiff.py`에서 비교할 이름과 압력만 바꿉니다. 출력 문장의 `Si`도 `Fe`로 고칩니다.
 
@@ -80,7 +80,7 @@ d 전자나 f 전자가 있는 물질을 계산할 때는 correlation이 중요�
 :::
 
 :::{note}
-어긋나는 방향은 물질마다 다릅니다. [Week 3의 Si](../week3/eos.md)에서는 PBE의 부피가 실험보다 **컸습니다**. "DFT는 부피를 항상 크게(또는 작게) 계산한다"고 외우지 말고, 그때그때 비교해서 확인합니다.
+어긋나는 방향은 물질마다 다릅니다. [3장의 Si](../week3/eos.md)에서는 PBE의 부피가 실험보다 **컸습니다**. "DFT는 부피를 항상 크게(또는 작게) 계산한다"고 외우지 말고, 그때그때 비교해서 확인합니다.
 :::
 
 ### 생각해 봅시다
@@ -91,7 +91,7 @@ d 전자나 f 전자가 있는 물질을 계산할 때는 correlation이 중요�
 
 ## 다음 단계
 
-Week 8에서는 correlation이 더 강한 MnO를 다룹니다. DFT로는 band gap이 너무 작게 나오는 것을 확인하고, 간단히 보완하는 방법인 DFT+U를 배웁니다.
+8장에서는 correlation이 더 강한 MnO를 다룹니다. DFT로는 band gap이 너무 작게 나오는 것을 확인하고, 간단히 보완하는 방법인 DFT+U를 배웁니다.
 
 ## 과제
 

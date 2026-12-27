@@ -10,10 +10,10 @@ DFT(density functional theory)는 **원자의 종류와 위치**를 넣으면 �
 
 | 구하는 것 | 알 수 있는 것 | 배우는 곳 |
 |---|---|---|
-| Total energy | 어떤 구조가 더 안정한가 | Week 1, 3 |
-| DOS, band structure | 금속인가 반도체인가 | Week 1, 2 |
-| 원자에 걸리는 힘과 압력 | 안정한 원자 위치와 셀 모양 | Week 4, 5 |
-| Magnetic moment | 자성이 있는가 | Week 6–8 |
+| Total energy | 어떤 구조가 더 안정한가 | 1장, 3장 |
+| DOS, band structure | 금속인가 반도체인가 | 1장, 2장 |
+| 원자에 걸리는 힘과 압력 | 안정한 원자 위치와 셀 모양 | 4장, 5장 |
+| Magnetic moment | 자성이 있는가 | 6–8장 |
 
 ## 왜 전자의 밀도인가
 
@@ -48,7 +48,7 @@ $$
 n(\mathbf{r}) = \sum_{i}^{\mathrm{occ}} |\psi_i(\mathbf{r})|^2
 $$
 
-그런데 $V_{\mathrm{H}}$와 $V_{\mathrm{xc}}$를 알려면 밀도가 필요하고, 밀도를 구하려면 방정식을 먼저 풀어야 합니다. 그래서 밀도를 짐작해 풀고, 새로 얻은 밀도로 다시 푸는 일을 반복합니다. 이것이 Week 1에서 돌려 볼 [SCF 계산](../week1/scf.md)입니다.
+그런데 $V_{\mathrm{H}}$와 $V_{\mathrm{xc}}$를 알려면 밀도가 필요하고, 밀도를 구하려면 방정식을 먼저 풀어야 합니다. 그래서 밀도를 짐작해 풀고, 새로 얻은 밀도로 다시 푸는 일을 반복합니다. 이것이 1장에서 돌려 볼 [SCF 계산](../week1/scf.md)입니다.
 
 ## Exchange-correlation functional
 
@@ -61,9 +61,9 @@ PBE는 널리 쓰이지만 잘 맞지 않는 경우도 있습니다.
 
 | 약한 부분 | 이 튜토리얼에서 |
 |---|---|
-| Band gap을 실제보다 작게 계산함 | Week 1의 [DOS](../week1/dos.md) |
-| 층과 층 사이의 약한 vdW 힘을 잘 나타내지 못함 | Week 5의 vdW correction |
-| 전자가 원자에 강하게 묶인 물질(예: MnO)에서 잘 맞지 않음 | Week 8의 DFT+U |
+| Band gap을 실제보다 작게 계산함 | 1장의 [DOS](../week1/dos.md) |
+| 층과 층 사이의 약한 vdW 힘을 잘 나타내지 못함 | 5장의 vdW correction |
+| 전자가 원자에 강하게 묶인 물질(예: MnO)에서 잘 맞지 않음 | 8장의 DFT+U |
 
 ## 컴퓨터로 풀기 위한 약속
 

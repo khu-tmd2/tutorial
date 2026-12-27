@@ -1,6 +1,6 @@
 # 입력 파일
 
-**목표**: VASP 계산에 필요한 파일을 이해하고 직접 만듭니다. 먼저 원소가 세 가지인 SrVO3로 만드는 법을 익히고, 마지막에 Week 1 계산에 쓸 Si 파일을 준비합니다.
+**목표**: VASP 계산에 필요한 파일을 이해하고 직접 만듭니다. 먼저 원소가 세 가지인 SrVO3로 만드는 법을 익히고, 마지막에 1장 계산에 쓸 Si 파일을 준비합니다.
 
 | 파일 | 담고 있는 것 |
 |---|---|
@@ -73,7 +73,7 @@ Direct
 | 9 이후 | 원자 위치. 6번 줄의 순서대로 Sr 1개, V 1개, O 3개입니다. |
 
 :::{tip}
-2번 줄의 숫자만 바꾸면 셀 모양을 그대로 둔 채 부피를 바꿀 수 있습니다. 길이에 곱해지는 값이므로 부피는 **세제곱**으로 변합니다. Week 3에서 사용합니다.
+2번 줄의 숫자만 바꾸면 셀 모양을 그대로 둔 채 부피를 바꿀 수 있습니다. 길이에 곱해지는 값이므로 부피는 **세제곱**으로 변합니다. 3장에서 사용합니다.
 :::
 
 :::{note}
@@ -152,7 +152,7 @@ LWAVE  = .FALSE.     # WAVECAR를 저장하지 않음
 |---|---|
 | `GGA` | Exchange-correlation functional. `PE`는 가장 널리 쓰는 PBE입니다. |
 | `ISTART` | `0`은 처음부터, `1`은 `WAVECAR`를 읽어 이어서 계산합니다. |
-| `ICHARG` | `2`는 원자의 charge density를 더해서 시작하고, `1`은 `CHGCAR`를 읽습니다. `11`은 읽은 charge density를 고정하며 band 계산에 씁니다(Week 2). |
+| `ICHARG` | `2`는 원자의 charge density를 더해서 시작하고, `1`은 `CHGCAR`를 읽습니다. `11`은 읽은 charge density를 고정하며 band 계산에 씁니다(2장). |
 | `ENCUT` | Plane wave의 최대 kinetic energy. 클수록 정확하지만 오래 걸립니다. |
 | `EDIFF` | Electronic step 사이의 energy 변화가 이 값보다 작아지면 멈춥니다. |
 | `ISMEAR` | 전자가 band를 채우는 방식을 다루는 방법. `-5`는 반도체와 절연체, 그리고 정확한 total energy나 DOS 계산에 씁니다. |
@@ -186,7 +186,7 @@ mpiexec -machinefile $TMPDIR/machines -n $NSLOTS vasp_std
 
 마지막 줄의 `vasp_std`는 일반 계산용 실행 파일입니다. Spin-orbit coupling(SOC)을 넣을 때는 `vasp_ncl`을 씁니다.
 
-## 7. Week 1에 쓸 Si 파일 준비하기
+## 7. 1장에 쓸 Si 파일 준비하기
 
 이제 Si conventional cell(원자 8개)의 입력 파일을 만듭니다. 새 폴더에서 시작하세요.
 

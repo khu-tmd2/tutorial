@@ -135,7 +135,7 @@ grep 4 KPOINTS > mesh.txt    # 4가 있는 줄을 mesh.txt로 저장
 cat mesh.txt
 ```
 
-Week 1에서는 이것으로 VASP 결과에서 energy를 찾습니다. 아래 명령은 `OUTCAR`에서 `TOTEN`이 있는 줄을 모두 찾은 뒤 마지막 줄만 보여 줍니다.
+1장에서는 이것으로 VASP 결과에서 energy를 찾습니다. 아래 명령은 `OUTCAR`에서 `TOTEN`이 있는 줄을 모두 찾은 뒤 마지막 줄만 보여 줍니다.
 
 ```bash
 grep TOTEN OUTCAR | tail -1
