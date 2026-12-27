@@ -2,7 +2,7 @@
 
 **목표**: 튜토리얼에서 쓸 도구를 설치하고, gnuplot으로 간단한 그래프를 그려 봅니다.
 
-**준비물**: [WSL](wsl.md)의 Ubuntu 터미널
+**준비물**: [WSL](wsl.md)의 Ubuntu 터미널, [Linux 기초](linux.md)에서 배운 `vi` 사용법
 
 | 도구 | 하는 일 | 쓰는 곳 |
 |---|---|---|
@@ -25,7 +25,7 @@ VESTA 창이 열리면 준비가 끝났습니다. 구조를 만드는 방법은 
 
 ## 2. gnuplot 설치하기
 
-Ubuntu에서 설치하고 버전을 확인합니다. 명령은 그대로 복사해서 붙여 넣으면 됩니다. 터미널에서는 보통 마우스 오른쪽 버튼을 누르면 붙여 넣어집니다.
+Ubuntu에서 설치하고 버전을 확인합니다. 복사한 명령을 터미널에 붙여 넣을 때는 보통 마우스 오른쪽 버튼을 누릅니다.
 
 ```bash
 sudo apt install gnuplot
@@ -52,17 +52,23 @@ plot sin(x)
 
 ### 데이터 파일 그리기
 
-계산 결과는 숫자가 열로 정리된 파일로 나옵니다. 연습용 파일을 만들어 봅니다. 아래를 한꺼번에 붙여 넣으세요.
+계산 결과는 숫자가 열로 정리된 파일로 나옵니다. 연습 폴더를 만들고 `vi`로 연습용 파일을 만듭니다.
 
 ```bash
-cat > test.dat << EOF
+mkdir -p ~/practice/gnuplot
+cd ~/practice/gnuplot
+vi test.dat
+```
+
+`i`를 누르고 아래 내용을 입력한 뒤, `Esc`를 누르고 `:wq`로 저장합니다.
+
+```text
 # x  x^2  x^3
 0  0  0
 1  1  1
 2  4  8
 3  9  27
 4  16  64
-EOF
 ```
 
 `#`으로 시작하는 줄은 gnuplot이 읽지 않습니다. 다시 `gnuplot`을 실행하고 입력합니다.
@@ -105,22 +111,24 @@ replot
 
 ### 설정을 파일로 저장하기
 
-명령을 파일에 모아 두면 언제든 같은 그래프를 다시 그릴 수 있습니다. 아래는 그래프를 `test.png`라는 그림 파일로 저장하는 예입니다. 먼저 `exit`로 gnuplot에서 나온 뒤 붙여 넣으세요.
+명령을 파일에 모아 두면 언제든 같은 그래프를 다시 그릴 수 있습니다. 아래는 그래프를 `test.png`라는 그림 파일로 저장하는 예입니다. 먼저 `exit`로 gnuplot에서 나온 뒤 `vi test.gnuplot`으로 파일을 만들고 아래 내용을 저장합니다.
 
-```bash
-cat > test.gnuplot << EOF
+```text
 set term png
 set output "test.png"
 set xlabel "x"
 set ylabel "y"
 plot "test.dat" u 1:2 w lp lw 2 lc rgb "blue" t "x^2"
-EOF
+```
 
+이 파일을 실행하고, 지금 폴더를 탐색기로 엽니다.
+
+```bash
 gnuplot test.gnuplot
 explorer.exe .
 ```
 
-마지막 명령으로 열린 탐색기에서 `test.png`를 확인하세요. `set term`과 `set output` 두 줄을 지우고 `gnuplot -persist test.gnuplot`으로 실행하면 파일 대신 창에 그립니다.
+열린 탐색기에서 `test.png`를 확인하세요. `set term`과 `set output` 두 줄을 지우고 `gnuplot -persist test.gnuplot`으로 실행하면 파일 대신 창에 그립니다.
 
 :::{tip}
 그래프 창이 뜨지 않으면 PowerShell에서 `wsl --update`를 실행하고 Ubuntu를 다시 열어 보세요. 그래도 안 되면 위처럼 그림 파일로 저장해서 보면 됩니다.
@@ -134,7 +142,7 @@ VASPKIT은 VASP 결과에서 DOS나 band 데이터를 뽑아 주는 프로그램
 
 ## 다음 단계
 
-[Linux 기초](linux.md)에서 터미널 사용법을 배웁니다.
+Week 1의 [입력 파일](../week1/inputs.md)에서 VESTA로 구조를 만듭니다.
 
 ## 과제
 
