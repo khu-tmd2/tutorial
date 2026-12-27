@@ -166,6 +166,10 @@ grep -A 1 "length of vectors" OUTCAR | tail -1
 2. 실험과 더 가까운 쪽은 어느 것입니까? a만 보고 판단했다면 결론이 달라졌을까요?
 3. [Week 4의 Si](../week4/eos.md)와 비교하면 relaxation으로 구조가 얼마나 변했습니까? 두 물질은 무엇이 다릅니까?
 
+## 다음 단계
+
+[층간 거리에 따른 band](distance.md)에서 층을 벌리면 band gap이 어떻게 변하는지 봅니다.
+
 ## 과제
 
 1. 위의 표를 채우고, 실험과의 차이를 %로 적으세요.
