@@ -31,7 +31,7 @@ $\mathbf{b}_2$와 $\mathbf{b}_3$도 순서를 바꿔 같은 방법으로 구합�
 
 ## 3. Brillouin zone
 
-k를 reciprocal lattice vector만큼 옮기면 같은 상태가 됩니다. 그래서 모든 k를 볼 필요 없이 **반복되는 한 덩어리**만 보면 됩니다. 원점에서 가장 가까운 점들을 모은 덩어리를 (first) [Brillouin zone](https://en.wikipedia.org/wiki/Brillouin_zone)이라고 합니다.
+k를 reciprocal lattice vector만큼 옮기면 같은 상태가 됩니다. 결정이 unit cell의 반복인 것처럼 reciprocal space도 같은 모양이 반복되므로, 모든 k를 볼 필요 없이 **반복되는 최소 단위**만 보면 됩니다. 그중 다른 격자점보다 원점(Γ)에 더 가까운 영역을 (first) [Brillouin zone](https://en.wikipedia.org/wiki/Brillouin_zone)이라고 합니다. 쉽게 말해 **역격자 공간의 unit cell**입니다.
 
 아래는 Si의 두 가지 셀로 그린 BZ입니다. 두 그림의 크기 기준은 같습니다.
 
