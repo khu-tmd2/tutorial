@@ -129,7 +129,7 @@ Fe는 이 조건을 만족합니다. 전자가 옮겨 간 뒤에는 up의 DOS는
 
 ## 다음 단계
 
-Week 7에서는 Fe의 부피를 바꿔 가며 NM과 FM, 그리고 BCC, FCC, HCP를 비교합니다.
+[Week 7](../week7/eos.md)에서는 Fe의 부피를 바꿔 가며 NM과 FM, 그리고 BCC, FCC, HCP를 비교합니다.
 
 ## 과제
 
