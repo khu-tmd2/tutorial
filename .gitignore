@@ -227,3 +227,7 @@ reference/
 
 # VASP pseudopotentials are licensed (never commit)
 *POTCAR*
+
+# Claude Code notes, shared outside git (never commit)
+CLAUDE.md
+CLAUDE.local.md
