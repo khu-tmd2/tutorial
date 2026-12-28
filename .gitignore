@@ -224,3 +224,6 @@ __marimo__/
 
 # Private lab materials (never commit)
 reference/
+
+# VASP pseudopotentials are licensed (never commit)
+*POTCAR*
