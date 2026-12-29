@@ -90,20 +90,22 @@ MnO(AFM)의 전체 DOS. 학생이 계산한 예시입니다. U를 넣으면 빈 
 U = 4 eV의 예시 그래프는 준비 중입니다.
 :::
 
-Band gap은 그래프에서 눈으로 읽기보다 숫자로 구합니다. 앞 페이지에서 보았듯이 MnO의 conduction band 바닥은 DOS가 아주 작아 놓치기 쉽기 때문입니다. 아래 명령은 Fermi level 바로 위에서 DOS가 0인 구간의 폭을 구합니다.
+Band gap은 그래프에서 눈으로 읽기보다 `DOSCAR`의 숫자로 확인합니다. 앞 페이지에서 보았듯이 MnO의 conduction band 바닥은 DOS가 아주 작아 놓치기 쉽기 때문입니다.
 
-```bash
-for d in AFM U2 U4
-do
-  echo -n "$d  "
-  awk 'NR==6 {n=$3; ef=$4}
-       NR>6 && NR<=6+n {
-         if ($2+$3 < 0.001) { if (!z) {z=1; s=$1} }
-         else if (z) { z=0
-           if ($1 > ef) { if (s <= ef+0.1) gap=$1-s; exit } } }
-       END { if (gap) print gap, "eV"; else print "no gap" }' $d/DOSCAR
-done
-```
+[6장](../week6/dos.md)에서 본 것처럼 `DOSCAR`는 이렇게 생겼습니다.
+
+- **6번 줄**: 넷째 숫자가 Fermi energy입니다.
+- **7번 줄부터**: energy 점마다 한 줄씩 있습니다. 1열은 energy, 2열은 up DOS, 3열은 dn DOS입니다.
+
+Gap은 Fermi energy 근처에서 **up과 dn DOS가 모두 0인 구간**의 폭입니다.
+
+### 생각해 봅시다: gap을 어떻게 찾을까?
+
+1. `sed -n '6p' DOSCAR`로 Fermi energy를 확인하세요. `less DOSCAR`에서 energy가 그 값에 가까운 줄은 어디입니까? (`less` 안에서 `/`로 찾을 수 있습니다.)
+2. 그 줄에서 아래로 내려가며 2열과 3열이 0(또는 0.001보다 작은 값)인 줄이 어디까지 이어집니까? 0이 시작하는 energy와 끝나는 energy의 차이가 gap입니다.
+3. Fermi energy는 gap의 어디에 있습니까? 아래쪽 끝입니까, 가운데입니까?
+
+`AFM`, `U2`, `U4` 세 폴더에서 하나씩 찾습니다.
 
 결과를 표로 정리합니다. Moment는 `OUTCAR`의 원자별 값입니다.
 
@@ -146,7 +148,7 @@ DFT+U도 근사입니다. 전자 사이의 반발을 평균으로만 다루므�
 
 1. 3번의 표를 채우고, U에 따른 band gap을 그래프로 그리세요. 실험값의 범위도 함께 표시하세요.
 2. U = 0과 4 eV에서 Mn1의 3d PDOS를 [앞 페이지](afm.md)의 방법으로 그려 비교하세요. 채워진 상태와 빈 상태는 각각 어느 쪽으로 움직였습니까?
-3. Valence band의 가장 높은 곳은 Mn의 3d와 O의 2p 중 무엇으로 되어 있습니까? U에 따라 달라집니까? (`DOSCAR`에서 O는 3번과 4번 원자이고, p orbital은 4번부터 9번까지의 열입니다.)
+3. Valence band의 가장 높은 곳은 Mn의 3d와 O의 2p 중 무엇으로 되어 있습니까? U에 따라 달라집니까? (O는 3번과 4번 원자입니다. 앞 페이지처럼 VASPKIT `112`로 뽑으면 p orbital은 3번부터 5번까지의 열입니다.)
 4. MnO에 쓴 U의 값을 논문 세 편에서 찾아 적고, 각각 어떻게 정했는지 비교하세요.
 5. "생각해 봅시다"에 대한 답을 적으세요.
 
