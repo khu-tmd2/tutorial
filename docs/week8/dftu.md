@@ -29,12 +29,11 @@ $n_i(1-n_i)$은 $n_i$가 0이나 1이면 0이고, 0.5일 때 가장 큽니다. �
 U마다 폴더를 만들고 `AFM`의 입력 파일을 복사합니다. U = 0은 앞에서 한 `AFM`의 결과를 씁니다.
 
 ```bash
-for u in 2 4
-do
-  mkdir U$u
-  cp AFM/POSCAR AFM/POTCAR AFM/KPOINTS AFM/INCAR AFM/vjob U$u/
-done
+mkdir U2
+cp AFM/POSCAR AFM/POTCAR AFM/KPOINTS AFM/INCAR AFM/vjob U2/
 ```
+
+`U4`도 같은 방법으로 만듭니다.
 
 각 폴더의 `INCAR`에 아래 태그를 더합니다. U = 4 eV의 예입니다. U = 2에서는 `LDAUU`의 첫 숫자만 `2.0`으로 바꿉니다.
 

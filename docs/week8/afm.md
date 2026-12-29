@@ -90,15 +90,18 @@ Gamma
 
 ## 3. Energy 비교하기
 
-세 계산이 모두 수렴했는지 확인하고 energy를 모읍니다.
+세 계산이 모두 수렴했는지 확인합니다.
 
 ```bash
 grep "EDIFF is reached" */OUTCAR
-for i in NM FM AFM
-do
-  e=$(grep "free  energy   TOTEN" $i/OUTCAR | tail -1 | awk '{print $5}')
-  echo "$i  $e"
-done
+```
+
+그다음 세 폴더에서 마지막 total energy를 하나씩 찾습니다.
+
+```bash
+grep "free  energy   TOTEN" NM/OUTCAR | tail -1
+grep "free  energy   TOTEN" FM/OUTCAR | tail -1
+grep "free  energy   TOTEN" AFM/OUTCAR | tail -1
 ```
 
 셀 안에 MnO가 2개 있으므로 2로 나눠 MnO 하나당 energy로 적습니다.
@@ -158,33 +161,38 @@ Band gap을 읽을 때는 세로축을 `set yrange [-0.5:0.5]`처럼 좁혀서 �
 
 ## 6. Mn1과 Mn2의 DOS 나눠 보기
 
-전체 DOS로는 보이지 않던 차이를 원자별로 나눠 확인합니다. 이것을 **projected DOS(PDOS)** 라고 합니다. `LORBIT = 11`로 계산했으므로 `DOSCAR`의 전체 DOS 뒤에 원자별 DOS가 차례로 들어 있습니다. 아래 명령은 원자 하나의 3d DOS를 뽑습니다.
+전체 DOS로는 보이지 않던 차이를 원자별로 나눠 확인합니다. 이것을 **projected DOS(PDOS)** 라고 합니다. `LORBIT = 11`로 계산했으므로 `DOSCAR`에 원자별 DOS도 들어 있습니다. `AFM` 폴더에서 VASPKIT으로 뽑습니다.
+
+1. `11`: Density-of-States
+2. `112`: Projected Density-of-States of Selected One Atom
+3. 원자 번호: `1` (`POSCAR`에서 첫 번째 원자, Mn1)
+
+`ls`로 새로 생긴 파일을 확인합니다. Spin 계산이므로 up과 dn 파일이 따로 생깁니다. 다음 원자를 뽑으면 같은 이름으로 덮어쓸 수 있으니, 바로 `mv`로 이름을 바꿉니다.
 
 ```bash
-for ia in 1 2
-do
-  awk -v ia=$ia '
-    NR==6 {n=$3; ef=$4}
-    NR>6  {b=int((NR-6)/(n+1)); r=(NR-6)%(n+1)
-           if (b==ia && r>0) {
-             up=0; dn=0
-             for (k=10; k<=18; k+=2) {up+=$k; dn+=$(k+1)}
-             print $1-ef, up, dn } }' DOSCAR > Mn${ia}_d.dat
-done
+mv (up 파일) Mn1_up.dat
+mv (dn 파일) Mn1_dn.dat
 ```
 
-10번부터 19번까지의 열이 다섯 개의 d orbital이고, up과 dn이 번갈아 나옵니다.
+VASPKIT을 다시 실행해 원자 번호 `2`(Mn2)로 같은 일을 하고, `Mn2_up.dat`, `Mn2_dn.dat`로 이름을 바꿉니다.
+
+`head -3 Mn1_up.dat`로 열을 확인합니다. 첫째 열이 E - E_F이고, 그 뒤로 `s`, `py`, `pz`, `px`, `dxy`, `dyz`, `dz2`, `dxz`, `dx2`, `tot`가 차례로 나옵니다. 6번부터 10번 열이 다섯 개의 d orbital이므로, 이것을 더하면 3d DOS입니다.
 
 ```text
 set xlabel "E - E_F (eV)"
 set ylabel "Mn 3d DOS (states/eV)"
 set xrange [-8:6]
 set xzeroaxis lt 1 lc rgb "black"
+d(x) = abs(x)    # dn 파일의 값이 음수로 적혀 있어도 그릴 수 있게
 set multiplot layout 2,1
-plot "Mn1_d.dat" u 1:2 w l lw 2 lc rgb "red" t "Mn1 up", "" u 1:(-$3) w l lw 2 lc rgb "blue" t "Mn1 dn"
-plot "Mn2_d.dat" u 1:2 w l lw 2 lc rgb "red" t "Mn2 up", "" u 1:(-$3) w l lw 2 lc rgb "blue" t "Mn2 dn"
+plot "Mn1_up.dat" u 1:($6+$7+$8+$9+$10) w l lw 2 lc rgb "red" t "Mn1 up", \
+     "Mn1_dn.dat" u 1:(-d($6+$7+$8+$9+$10)) w l lw 2 lc rgb "blue" t "Mn1 dn"
+plot "Mn2_up.dat" u 1:($6+$7+$8+$9+$10) w l lw 2 lc rgb "red" t "Mn2 up", \
+     "Mn2_dn.dat" u 1:(-d($6+$7+$8+$9+$10)) w l lw 2 lc rgb "blue" t "Mn2 dn"
 unset multiplot
 ```
+
+dn 파일을 `head`로 열어 보세요. 값이 양수입니까, 음수입니까? `d(x)`는 어느 쪽이든 dn을 아래로 그리기 위한 것입니다.
 
 Mn1의 up DOS는 Mn2의 어느 것과 같습니까? Fermi level 아래에는 Mn1의 up과 dn 중 어느 쪽이 채워져 있습니까?
 
