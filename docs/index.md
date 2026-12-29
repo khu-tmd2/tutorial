@@ -10,7 +10,7 @@ VASP로 DFT 계산을 처음 시작하는 연구실 신입생을 위한 튜토�
 
 숫자가 예시와 소수점 끝까지 같을 필요는 없습니다. **경향이 같은지**, 다르다면 **왜 다른지**를 설명할 수 있으면 됩니다.
 
-## 순서
+## DFT 튜토리얼
 
 | 장 | 주제 | 배우는 것 |
 |---|---|---|
@@ -25,6 +25,18 @@ VASP로 DFT 계산을 처음 시작하는 연구실 신입생을 위한 튜토�
 | 8 | AFM과 DFT+U | [MnO의 AFM과 PDOS](week8/afm.md), [DFT+U와 band gap](week8/dftu.md) |
 
 구조 만들기 연습은 정해진 순서 없이 중간중간 해 봅니다.
+
+## VASP 튜토리얼
+
+DFT 튜토리얼을 마친 뒤, 다른 물질과 다른 계산에 VASP를 쓸 때 찾아보는 페이지입니다. 계산 방법마다 필요한 태그와 순서, 자주 생기는 문제를 정리했습니다.
+
+| 주제 | 내용 |
+|---|---|
+| [Band structure와 band gap](vasp/band.md) | k-path 만들기, `ICHARG = 11`, `OUTCAR`와 `BAND.dat`에서 gap 읽기 |
+| [Spin-polarized 계산](vasp/spin.md) | `ISPIN`, `MAGMOM`으로 FM과 AFM 설정하기 |
+| [DFT+U](vasp/dftu.md) | `LDAU` 태그, U의 값 정하기 |
+| [Spin-orbit coupling](vasp/soc.md) | `LSORBIT`, `vasp_ncl`, SOC + U가 수렴하지 않을 때 |
+| [압력을 주고 relaxation](vasp/pressure.md) | `PSTRESS`의 단위, enthalpy 읽기 |
 
 :::{note}
 지금은 링크가 있는 페이지만 볼 수 있습니다. 나머지는 준비 중입니다.
@@ -105,4 +117,15 @@ Limits of DFT <week7/transition>
 
 Antiferromagnetic MnO <week8/afm>
 DFT+U <week8/dftu>
+```
+
+```{toctree}
+:hidden:
+:caption: VASP Tutorial
+
+Band Structure and Band Gap <vasp/band>
+Spin-Polarized Calculation <vasp/spin>
+DFT+U <vasp/dftu>
+Spin-Orbit Coupling <vasp/soc>
+Relaxation under Pressure <vasp/pressure>
 ```

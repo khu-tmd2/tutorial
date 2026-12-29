@@ -143,10 +143,10 @@ Gap이 **direct**인지 **indirect**인지는 valence band의 가장 높은 곳(
 ```text
 #K-Path(1/A) Energy-Level(eV)
 # NKPTS & NBANDS: ...
-# Band-Index    1
+# Band-Index:    1
   (k-path 거리)  (energy)
   ...
-# Band-Index    2
+# Band-Index:    2
   ...
 ```
 

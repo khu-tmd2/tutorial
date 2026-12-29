@@ -50,6 +50,7 @@ git push                              # 6. 올리기 (바로 공개됨)
 | `docs/index.md` | 첫 화면과 왼쪽 메뉴 |
 | `docs/start/` | 시작하기 |
 | `docs/week1/` ~ `docs/week8/` | 1장 ~ 8장 |
+| `docs/vasp/` | VASP 튜토리얼 (계산 방법별 정리) |
 | `docs/files/` | 학생이 내려받는 스크립트 |
 | `docs/_static/` | 그림 |
 | `docs/_scripts/` | 그림을 그리는 Python 스크립트 |
