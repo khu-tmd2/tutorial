@@ -111,14 +111,11 @@ MAGMOM = 2*3.0       # 원자마다 처음에 줄 moment (μB)
 grep "EDIFF is reached" */OUTCAR
 ```
 
-Total energy를 모읍니다.
+두 폴더에서 마지막 total energy를 하나씩 찾아 아래 표에 적습니다.
 
 ```bash
-for i in NM FM
-do
-  e=$(grep "free  energy   TOTEN" $i/OUTCAR | tail -1 | awk '{print $5}')
-  echo "$i  $e"
-done
+grep "free  energy   TOTEN" NM/OUTCAR | tail -1
+grep "free  energy   TOTEN" FM/OUTCAR | tail -1
 ```
 
 | | Energy (eV/cell) | Energy (eV/atom) | NM과의 차이 (eV/atom) |

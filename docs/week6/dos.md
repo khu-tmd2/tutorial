@@ -86,22 +86,11 @@ $$
 m = \int_{-\infty}^{E_F} \left[ D_\uparrow(E) - D_\downarrow(E) \right] dE = N_\uparrow - N_\downarrow
 $$
 
-더하는 일은 VASP가 이미 해 두었습니다. `DOSCAR`의 4열과 5열이 integrated DOS이므로 Fermi energy에서의 값을 읽으면 됩니다. `FM` 폴더에서 실행합니다.
+### 생각해 봅시다
 
-```bash
-awk 'NR==6 {ef=$4; n=$3}
-     NR>6 && NR<=6+n && $1<=ef {up=$4; dn=$5}
-     END {printf "up %.3f  dn %.3f  sum %.3f  diff %.3f\n", up, dn, up+dn, up-dn}' DOSCAR
-```
-
-두 가지를 확인하세요.
-
-```bash
-grep NELECT OUTCAR      # sum과 비교: 셀 안의 전체 전자 수
-tail -1 OSZICAR         # diff와 비교: mag=
-```
-
-Energy 점의 간격 때문에 조금 다를 수 있습니다. 많이 다르다면 다른 계산의 `DOSCAR`를 읽고 있지 않은지 확인하세요.
+1. 3번의 그래프에서 Fermi level 아래의 넓이는 up과 dn 중 어느 쪽이 컸습니까? 그 차이는 `OSZICAR`의 `mag=`와 어떤 관계일까요?
+2. Up 넓이와 dn 넓이를 **더하면** 무엇이 될까요? `grep NELECT OUTCAR`로 나오는 값과 비교해 생각해 보세요.
+3. NM 계산에서는 이 차이가 얼마일까요? 왜 그럴까요?
 
 ## 5. 왜 FM이 더 안정할까?
 
@@ -134,6 +123,5 @@ Fe는 이 조건을 만족합니다. 전자가 옮겨 간 뒤에는 up의 DOS는
 ## 과제
 
 1. NM과 FM의 DOS를 한 그래프에 그리고, 1번에 적은 예상과 비교하세요.
-2. 4번의 방법으로 moment를 구해 `mag=`과 비교하세요.
-3. Up과 dn의 DOS에서 모양이 같은 봉우리를 하나 골라 두 위치의 차이를 읽으세요. 이것이 exchange splitting입니다. 몇 eV입니까?
-4. VASPKIT의 `11` 메뉴에서 원소별 projected DOS를 뽑아 s, p, d를 나눠 그려 보세요. Moment는 주로 어느 orbital에서 나옵니까? 앞 페이지의 원자별 moment와 맞는지 확인하세요.
+2. Up과 dn의 DOS에서 모양이 같은 봉우리를 하나 골라 두 위치의 차이를 읽으세요. 이것이 exchange splitting입니다. 몇 eV입니까?
+3. VASPKIT의 `11` 메뉴에서 원소별 projected DOS를 뽑아 s, p, d를 나눠 그려 보세요. Moment는 주로 어느 orbital에서 나옵니까? 앞 페이지의 원자별 moment와 맞는지 확인하세요.
