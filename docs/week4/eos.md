@@ -59,16 +59,17 @@ Si I은 부피 하나(예: `-8.0`)만 해 보고 예상이 맞는지 확인합�
 
 ### c/a
 
-부피마다 압력(GPa)과 c/a를 모읍니다. 셀의 세 길이가 차례대로 a, b, c일 때 맞는 명령입니다.
+부피마다 압력과 c/a를 모읍니다. 먼저 -28%입니다.
 
 ```bash
-for i in -28.0 -24.0 -20.0 -16.0 -12.0 -8.0 -4.0 0.0 4.0 8.0
-do
-  p=$(grep "external pressure" OUTCAR_$i | tail -1 | awk '{print $4/10}')
-  ca=$(grep -A 1 "length of vectors" OUTCAR_$i | tail -1 | awk '{print $3/$1}')
-  echo "$p  $ca"
-done > ca.dat
+grep "external pressure" OUTCAR_-28.0 | tail -1
+grep -A 1 "length of vectors" OUTCAR_-28.0 | tail -1
 ```
+
+- 첫째 줄의 `external pressure =` 뒤 숫자가 압력입니다. 단위가 kB이므로 10으로 나눠 GPa로 바꿉니다.
+- 둘째 줄에는 숫자가 6개 나옵니다. 앞의 세 개가 셀의 세 길이 a, b, c입니다(뒤의 세 개는 reciprocal lattice의 길이). 셋째 숫자를 첫째 숫자로 나누면 c/a입니다.
+
+나머지 9개 파일에서도 하나씩 구한 뒤, `vi ca.dat`로 한 줄에 압력(GPa)과 c/a를 하나씩 적습니다. 다 적었으면 `cat ca.dat`로 10줄이 모두 들어갔는지 확인합니다.
 
 ```text
 set xlabel "Pressure (GPa)"
