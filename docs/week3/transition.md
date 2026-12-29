@@ -46,7 +46,7 @@ $a$와 $c$는 시작하는 값입니다. 부피는 약 14.3 Å³/atom이고, $c/
 구조마다 폴더를 따로 만듭니다.
 
 ```bash
-mkdir Si_I Si_II Si_VII
+mkdir Si_1 Si_2 Si_7
 ```
 
 ## 2. 계산 조건 맞추기
@@ -78,9 +78,9 @@ Si II와 Si VII은 **금속**이라 Si I보다 k-point가 더 많이 필요할 �
 끝나면 결과를 한곳에 모읍니다.
 
 ```bash
-cp Si_I/EOS.dat EOS_I.dat
-cp Si_II/EOS.dat EOS_II.dat
-cp Si_VII/EOS.dat EOS_VII.dat
+cp Si_1/EOS.dat EOS_1.dat
+cp Si_2/EOS.dat EOS_2.dat
+cp Si_7/EOS.dat EOS_7.dat
 ```
 
 `EOS.dat`의 네 열은 차례대로 V(Å³/atom), P(GPa), E(eV/atom), H(eV/atom)입니다.
@@ -92,9 +92,9 @@ cp Si_VII/EOS.dat EOS_VII.dat
 ```text
 set xlabel "Volume (A^3/atom)"
 set ylabel "Energy (eV/atom)"
-plot "EOS_I.dat"  u 1:3 w l lw 2 t "Si I", \
-     "EOS_II.dat" u 1:3 w l lw 2 t "Si II", \
-     "EOS_VII.dat" u 1:3 w l lw 2 t "Si VII"
+plot "EOS_1.dat"  u 1:3 w l lw 2 t "Si I", \
+     "EOS_2.dat" u 1:3 w l lw 2 t "Si II", \
+     "EOS_7.dat" u 1:3 w l lw 2 t "Si VII"
 ```
 
 :::{note}
@@ -132,8 +132,8 @@ $$
 ```python
 import numpy as np
 
-REF = "II"                           # 기준 구조
-PMAX = {"I": 20, "VII": 50}          # 비교할 구조와 최대 압력 (GPa)
+REF = "2"                            # 기준 구조
+PMAX = {"1": 20, "7": 50}            # 비교할 구조와 최대 압력 (GPa)
 
 def enthalpy(name, P):
     p, h = np.loadtxt(f"EOS_{name}.dat", usecols=(1, 3), unpack=True)
@@ -156,14 +156,14 @@ for name, pmax in PMAX.items():
 python3 hdiff.py
 ```
 
-`Hdiff_I.dat`와 `Hdiff_VII.dat`를 gnuplot으로 그립니다.
+`Hdiff_1.dat`와 `Hdiff_7.dat`를 gnuplot으로 그립니다.
 
 ```text
 set xlabel "Pressure (GPa)"
 set ylabel "H - H(Si II) (eV/atom)"
 set xzeroaxis
-plot "Hdiff_I.dat"   u 1:2 w l lw 2 t "Si I", \
-     "Hdiff_VII.dat" u 1:2 w l lw 2 t "Si VII"
+plot "Hdiff_1.dat"   u 1:2 w l lw 2 t "Si I", \
+     "Hdiff_7.dat" u 1:2 w l lw 2 t "Si VII"
 ```
 
 가로축(0)이 Si II입니다. **0보다 아래에 있는 구조가 Si II보다 안정**하고, 선이 0을 지나는 곳에서 두 구조의 enthalpy가 같습니다. `hdiff.py`가 출력한 값이 그래프와 맞는지 눈으로 확인하세요.
@@ -186,9 +186,8 @@ plot "Hdiff_I.dat"   u 1:2 w l lw 2 t "Si I", \
 
 1. 세 구조의 $V_0$, $E_0$, $B$를 표로 정리하세요.
 2. V-E curve와 P-H curve를 그리고, I → II의 transition pressure를 구해 실험과 비교하세요.
-3. 5번의 "생각해 봅시다"에 대한 답을 적으세요.
-4. V-E curve에서 Si I과 Si II에 함께 접하는 직선(common tangent)을 그어 보세요. 직선의 기울기와 transition pressure는 어떤 관계가 있습니까? (1 eV/Å³ = 160.2 GPa)
-5. **비슷한 두 구조 구분하기**: Si V(simple hexagonal, [mp-34](https://next-gen.materialsproject.org/materials/mp-34))도 같은 방법으로 0~20 GPa까지 계산해 `EOS_V.dat`를 만들고, `hdiff.py`의 `PMAX`에 `"V": 20`을 더해 실행하세요.
+3. V-E curve에서 Si I과 Si II에 함께 접하는 직선(common tangent)을 그어 보세요. 직선의 기울기와 transition pressure는 어떤 관계가 있습니까? (1 eV/Å³ = 160.2 GPa)
+4. **비슷한 두 구조 구분하기**: Si V(simple hexagonal, [mp-34](https://next-gen.materialsproject.org/materials/mp-34))도 같은 방법으로 0~20 GPa까지 계산해 `EOS_5.dat`를 만들고, `hdiff.py`의 `PMAX`에 `"5": 20`을 더해 실행하세요.
    - V-E curve에서 Si II와 Si V를 구분할 수 있습니까?
    - Enthalpy 차이 그래프에서 gnuplot의 `set yrange [-0.03:0.03]`으로 세로축을 좁혀 보세요. 무엇이 보입니까?
    - Si V의 energy가 1 meV/atom만 달라지면 두 선이 만나는 압력은 얼마나 변합니까? 그 압력을 믿으려면 무엇을 확인해야 할까요?

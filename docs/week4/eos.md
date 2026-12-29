@@ -94,7 +94,7 @@ paste EV_fixed.dat EV.dat | awk -v n=4 '{printf "%10.3f %10.2f\n", $1/n, ($4-$2)
 
 ## 4. Transition pressure 다시 구하기
 
-`EOS3.py`로 fitting해 새 `EOS_II.dat`와 `EOS_VII.dat`를 만들고, 3장의 `EOS_I.dat`와 `hdiff.py`를 써서 다시 구합니다.
+`EOS3.py`로 fitting해 새 `EOS_2.dat`와 `EOS_7.dat`를 만들고, 3장의 `EOS_1.dat`와 `hdiff.py`를 써서 다시 구합니다.
 
 | | 3장 (부피만) | 4장 (relax) |
 |---|---|---|

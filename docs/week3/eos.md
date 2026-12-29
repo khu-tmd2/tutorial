@@ -79,16 +79,14 @@ grep -l "EDIFF is reached" OUTCAR_*
 
 ## 3. 부피와 energy 모으기
 
-```bash
-for i in -8.0 -6.0 -4.0 -2.0 0.0 2.0 4.0 6.0 8.0
-do
-  v=$(grep "volume of cell" OUTCAR_$i | tail -1 | awk '{print $5}')
-  e=$(grep "free  energy   TOTEN" OUTCAR_$i | tail -1 | awk '{print $5}')
-  echo "$v  $e"
-done > EV.dat
+각 `OUTCAR_`에서 부피와 마지막 energy를 찾습니다. 먼저 -8%입니다.
 
-cat EV.dat
+```bash
+grep "volume of cell" OUTCAR_-8.0 | tail -1
+grep "free  energy   TOTEN" OUTCAR_-8.0 | tail -1
 ```
+
+같은 명령을 나머지 8개 파일에서도 하나씩 실행하고, 나온 숫자를 적어 둡니다. 그다음 `vi EV.dat`로 파일을 만들어 한 줄에 부피와 energy를 하나씩, 부피가 작은 것부터 적습니다. 다 적었으면 `cat EV.dat`로 9줄이 모두 들어갔는지 확인합니다.
 
 아래는 9 9 9 mesh로 계산한 예입니다.
 
