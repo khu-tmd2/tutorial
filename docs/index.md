@@ -41,6 +41,9 @@ DFT 튜토리얼을 마친 뒤, 다른 물질과 다른 계산에 VASP를 쓸 �
 | [Elastic constants](vasp/elastic.md) | VASPKIT의 energy-strain 방법, `ELASTIC_TENSOR` |
 | [Ab initio MD](vasp/aimd.md) | `IBRION = 0`, Nosé-Hoover thermostat, 온도와 energy 확인 |
 | [NEB](vasp/neb.md) | IS와 FS, image 만들기, CI-NEB, energy barrier |
+| [Charge density와 ELF](vasp/charge.md) | `CHGCAR`, partial charge(`LPARD`), `ELFCAR`를 VESTA로 그리기 |
+| [RWIGS와 pseudo atom](vasp/rwigs.md) | `RWIGS`와 `LORBIT`, 원자가 없는 곳의 전자 보기 |
+| [COHP (LOBSTER)](vasp/cohp.md) | `lobsterin`, `COHPCAR.lobster`로 bonding과 antibonding 보기 |
 
 :::{note}
 지금은 링크가 있는 페이지만 볼 수 있습니다. 나머지는 준비 중입니다.
@@ -136,4 +139,7 @@ Phonon <vasp/phonon>
 Elastic Constants <vasp/elastic>
 Ab Initio MD <vasp/aimd>
 Nudged Elastic Band <vasp/neb>
+Charge Density and ELF <vasp/charge>
+RWIGS and Pseudo Atom <vasp/rwigs>
+COHP (LOBSTER) <vasp/cohp>
 ```
