@@ -44,6 +44,9 @@ DFT 튜토리얼을 마친 뒤, 다른 물질과 다른 계산에 VASP를 쓸 �
 | [Charge density와 ELF](vasp/charge.md) | `CHGCAR`, partial charge(`LPARD`), `ELFCAR`를 VESTA로 그리기 |
 | [RWIGS와 pseudo atom](vasp/rwigs.md) | `RWIGS`와 `LORBIT`, 원자가 없는 곳의 전자 보기 |
 | [COHP (LOBSTER)](vasp/cohp.md) | `lobsterin`, `COHPCAR.lobster`로 bonding과 antibonding 보기 |
+| [Band unfolding](vasp/unfolding.md) | `KPATH.in`, `TRANSMAT.in`, `EBS.dat`로 supercell band 펼치기 |
+| [Wannier90](vasp/wannier.md) | `LWANNIER90`, `wannier90.win` 고치기, Wannier band와 DFT band 비교 |
+| [Transport](vasp/transport.md) | 촘촘한 k-mesh, VASPKIT `682`, Seebeck coefficient와 $\sigma/\tau$ |
 
 :::{note}
 지금은 링크가 있는 페이지만 볼 수 있습니다. 나머지는 준비 중입니다.
@@ -142,4 +145,7 @@ Nudged Elastic Band <vasp/neb>
 Charge Density and ELF <vasp/charge>
 RWIGS and Pseudo Atom <vasp/rwigs>
 COHP (LOBSTER) <vasp/cohp>
+Band Unfolding <vasp/unfolding>
+Wannier90 <vasp/wannier>
+Transport <vasp/transport>
 ```
