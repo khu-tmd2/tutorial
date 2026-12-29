@@ -160,18 +160,18 @@ Fitting 결과를 표로 정리합니다.
 1. 같은 BCC인데 FM과 NM의 $V_0$는 어느 쪽이 더 큽니까? Up 전자와 dn 전자의 수가 달라지면 원자 사이의 결합은 어떻게 변할까요?
 2. 압력을 주어 부피가 줄어들면 어느 구조가 안정해질까요? 그래프만 보고 예상해 보세요.
 
-## 5. 누르면 자성은 어떻게 될까?
+## 5. 부피가 줄면 magnetic moment는 어떻게 변할까?
 
-`BCC_FM` 폴더에서 부피마다 moment를 모읍니다. 원자가 2개이므로 2로 나눕니다.
+`BCC_FM` 폴더에서 부피마다 부피와 moment를 모읍니다. 먼저 -18%입니다.
 
 ```bash
-for i in -18.0 -15.0 -12.0 -9.0 -6.0 -3.0 0.0 3.0 6.0
-do
-  v=$(grep "volume of cell" OUTCAR_$i | tail -1 | awk '{print $5/2}')
-  m=$(tail -1 OSZICAR_$i | sed 's/.*mag= *//' | awk '{print $1/2}')
-  echo "$v  $m"
-done > mag.dat
+grep "volume of cell" OUTCAR_-18.0 | tail -1
+tail -1 OSZICAR_-18.0
 ```
+
+첫째 줄의 숫자가 셀의 부피이고, 둘째 줄 끝의 `mag=` 뒤 숫자가 셀 전체의 moment입니다. 셀에 원자가 2개이므로 둘 다 2로 나눠 원자당 값으로 바꿉니다.
+
+나머지 8개 부피에서도 하나씩 구한 뒤, `vi mag.dat`로 한 줄에 부피(Å³/atom)와 moment(μB/atom)를 하나씩 적습니다.
 
 ```text
 set xlabel "Volume (A^3/atom)"
@@ -192,6 +192,5 @@ plot "mag.dat" u 1:2 w lp lw 2 pt 7 notitle
 ## 과제
 
 1. 네 가지 V-E curve를 한 그래프에 그리고 4번의 표를 채우세요.
-2. NM끼리만 비교했을 때와 FM을 더했을 때, 가장 안정한 상태가 어떻게 달라졌는지 설명하세요.
-3. FM BCC의 부피에 따른 moment를 그리고, 5번의 질문에 답하세요.
-4. HCP의 c/a가 부피에 따라 어떻게 변하는지 그리세요. 같은 크기의 공을 가장 빽빽하게 쌓을 때의 값인 1.633과 비교하면 어떻습니까?
+2. FM BCC의 부피에 따른 moment를 그리고, 5번의 질문에 답하세요.
+3. HCP의 c/a가 부피에 따라 어떻게 변하는지 그리세요. 이상적인 HCP의 c/a 값($\sqrt{8/3} \approx 1.633$)과 비교하면 어떻습니까?
