@@ -48,23 +48,27 @@ Gamma
 
 ## 2. 폴더를 만들고 계산하기
 
-mesh마다 폴더를 따로 만듭니다. `POSCAR`, `POTCAR`, `INCAR`가 있는 폴더에서 실행합니다.
+mesh마다 폴더를 따로 만듭니다. `POSCAR`, `POTCAR`, `INCAR`, `vjob`이 있는 폴더에서 시작합니다. 먼저 4 4 4입니다.
 
 ```bash
-for k in 4 5 6 7 8 9; do
-  mkdir -p k_$k
-  cp POSCAR POTCAR INCAR k_$k/
-  cat > k_$k/KPOINTS << EOF_K
-k-mesh
-0
-Gamma
-$k $k $k
-0 0 0
-EOF_K
-done
+mkdir k_4
+cp POSCAR POTCAR INCAR vjob k_4/
+cd k_4
+vi KPOINTS
 ```
 
-각 폴더에 `vjob`을 복사하고 `qsub vjob`으로 제출합니다.
+`vi`로 위의 `KPOINTS` 내용을 입력하고 저장합니다. 그다음 제출하고 원래 폴더로 돌아옵니다.
+
+```bash
+qsub vjob
+cd ..
+```
+
+같은 순서를 `k_5`부터 `k_9`까지 하나씩 반복합니다. `KPOINTS`의 넷째 줄만 `5 5 5`, `6 6 6`, …으로 바꾸면 됩니다.
+
+:::{tip}
+제출하기 전에 `cat KPOINTS`로 숫자를 제대로 바꿨는지 확인하세요. 폴더 이름과 mesh가 다르면 결과 표가 엉뚱해집니다.
+:::
 
 ## 3. 계산이 잘 끝났는지 확인하기
 
@@ -87,16 +91,22 @@ grep -l "EDIFF is reached" k_*/OUTCAR
 
 ## 4. Total energy 모으기
 
-`OUTCAR`의 마지막 `TOTEN` 값을 모아 `energy.dat`로 저장합니다.
+각 폴더의 `OUTCAR`에서 마지막 `TOTEN` 값을 찾습니다. 먼저 4 4 4입니다.
 
 ```bash
-for k in 4 5 6 7 8 9; do
-  e=$(grep "free  energy   TOTEN" k_$k/OUTCAR | tail -1 | awk '{print $5}')
-  echo "$k $e"
-done > energy.dat
-
-cat energy.dat
+grep "free  energy   TOTEN" k_4/OUTCAR | tail -1
 ```
+
+같은 명령을 `k_5`부터 `k_9`까지 하나씩 실행하고, 나온 숫자를 적어 둡니다. 그다음 `vi energy.dat`로 파일을 만들어 한 줄에 mesh 숫자와 energy를 하나씩 적습니다.
+
+```text
+4 -43.36798...
+5 -43.38438...
+...
+9 -43.38832...
+```
+
+`...`은 줄인 것입니다. 실제 파일에는 자신이 얻은 값을 소수점 아래까지 그대로 적습니다. 다 적었으면 `cat energy.dat`로 6줄이 모두 들어갔는지 확인합니다.
 
 :::{tip}
 `grep`에 넣는 글자는 띄어쓰기 수까지 같아야 합니다. `free`와 `energy` 사이는 두 칸, `energy`와 `TOTEN` 사이는 세 칸입니다.
