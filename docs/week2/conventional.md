@@ -125,19 +125,13 @@ sed -n '6p' DOSCAR         # 바꾼 값 확인
 
 ## 6. gnuplot으로 그리기
 
-아래 내용을 `band.gnuplot`으로 저장합니다. `x1`부터 `x5`까지는 자신의 `KLABELS`에 나온 값과 같은지 확인하고, 다르면 고치세요.
+아래 내용을 `band.gnuplot`으로 저장합니다. `set xtics`의 숫자는 각 점의 가로축 위치입니다. 자신의 `KLABELS`에 나온 값과 같은지 확인하고, 다르면 고치세요.
 
 ```text
-x1 = 0.817    # X
-x2 = 1.225    # W
-x3 = 1.633    # L
-x4 = 2.634    # Gamma
-x5 = 3.695    # K
-
 set ylabel "E - E_F (eV)"
-set xrange [0:x5]
+set xrange [0:3.695]
 set yrange [-13:6]
-set xtics ("{/Symbol G}" 0, "X" x1, "W" x2, "L" x3, "{/Symbol G}" x4, "K" x5)
+set xtics ("Γ" 0, "X" 0.817, "W" 1.225, "L" 1.633, "Γ" 2.634, "K" 3.695)
 set grid xtics lt 1 lc rgb "black"
 set xzeroaxis
 plot "BAND.dat" u 1:2 w l lw 2 lc rgb "blue" notitle
@@ -147,7 +141,7 @@ plot "BAND.dat" u 1:2 w l lw 2 lc rgb "blue" notitle
 gnuplot -persist band.gnuplot
 ```
 
-`set xtics`는 가로축에 점의 이름을 적고, `set grid xtics`는 그 자리에 세로선을 긋습니다.
+`set xtics`는 가로축에 점의 이름을 적고, `set grid xtics`는 그 자리에 세로선을 긋습니다. `Γ`가 깨져 보이면 `"G"`로 바꿔 써도 됩니다.
 
 ## 7. Reference와 비교하기
 
