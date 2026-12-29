@@ -136,32 +136,33 @@ grep NELECT ../OUTCAR
 
 ## 5. Band gap 읽기
 
-Gap이 **direct**인지 **indirect**인지는 valence band의 가장 높은 곳(VBM)과 conduction band의 가장 낮은 곳(CBM)이 같은 k-point에 있는지로 정합니다. 아래를 `gap.py`로 저장합니다.
+Gap이 **direct**인지 **indirect**인지는 valence band의 가장 높은 곳(VBM)과 conduction band의 가장 낮은 곳(CBM)이 같은 k-point에 있는지로 정합니다.
 
-```python
-import re, sys
-import numpy as np
+`BAND.dat`는 아래처럼 생겼습니다. `less BAND.dat`로 직접 열어 보세요.
 
-nocc = int(sys.argv[1])                      # 채워진 band의 수 = NELECT / 2
-text = open("BAND.dat").read()
-nk, nb = map(int, re.search(r"NKPTS.*?(\d+)\s+(\d+)", text).groups())
-data = np.loadtxt("BAND.dat")[:, :2].reshape(nb, nk, 2)
-
-v, c = data[nocc - 1], data[nocc]            # 가장 높은 valence, 가장 낮은 conduction band
-vbm, cbm = v[v[:, 1].argmax()], c[c[:, 1].argmin()]
-print("VBM  k = %.3f  E = %.3f eV" % tuple(vbm))
-print("CBM  k = %.3f  E = %.3f eV" % tuple(cbm))
-print("gap  %.3f eV" % (cbm[1] - vbm[1]))
+```text
+#K-Path(1/A) Energy-Level(eV)
+# NKPTS & NBANDS: ...
+# Band-Index    1
+  (k-path 거리)  (energy)
+  ...
+# Band-Index    2
+  ...
 ```
 
-`NELECT`가 36이면 채워진 band는 18개입니다.
+- 둘째 줄에 k-point의 수(NKPTS)와 band의 수(NBANDS)가 있습니다.
+- `# Band-Index` 줄마다 band 하나가 시작됩니다. 그 아래로 k-point 수만큼 줄이 이어집니다.
+- 각 줄의 첫째 열은 k-path를 따라간 거리, 둘째 열은 energy입니다.
 
-```bash
-python3 gap.py 18
-cat KLABELS
-```
+채워진 band의 수는 `NELECT`의 절반입니다. `NELECT`가 36이면 18번째 band가 가장 높은 valence band이고, 19번째 band가 가장 낮은 conduction band입니다.
 
-`KLABELS`에서 VBM과 CBM의 k가 어느 점에 해당하는지 찾아 표를 채웁니다. 숫자만 믿지 말고 **그래프에서도 같은 곳인지** 확인하세요.
+### 생각해 봅시다: VBM과 CBM을 어떻게 찾을까?
+
+1. 18번째 band가 `BAND.dat`의 몇 번째 줄부터 몇 번째 줄까지인지 어떻게 알 수 있을까요? (`grep -n`을 떠올려 보세요.)
+2. 그 줄들 중에서 energy가 가장 큰 줄을 어떻게 찾을까요? (`sed -n`과 `sort`를 찾아보세요.)
+3. 19번째 band에서는 energy가 가장 **작은** 줄을 찾습니다.
+
+VBM과 CBM의 k-path 거리를 `cat KLABELS`와 비교해 어느 점인지 찾고 표를 채웁니다. 숫자만 믿지 말고 **그래프에서도 같은 곳인지** 확인하세요.
 
 | $d$ (Å) | VBM의 위치 | CBM의 위치 | Gap (eV) | Direct / Indirect |
 |---:|---|---|---:|---|
@@ -173,10 +174,10 @@ cat KLABELS
 
 예시 계산에서 bulk는 약 0.9 eV의 indirect gap, monolayer는 약 1.7 eV의 direct gap이 나왔습니다.
 
-다섯 개의 band를 나란히 놓을 때는 **VBM을 0으로** 맞추면 비교하기 쉽습니다. gnuplot에서 `gap.py`가 출력한 VBM의 E를 뺍니다.
+다섯 개의 band를 나란히 놓을 때는 **VBM을 0으로** 맞추면 비교하기 쉽습니다. gnuplot에서 위에서 찾은 VBM의 energy를 뺍니다.
 
 ```text
-vbm = 0.000      # gap.py가 출력한 VBM의 E
+vbm = 0.000      # 위에서 찾은 VBM의 energy
 plot "BAND.dat" u 1:($2-vbm) w l lw 2 lc rgb "blue" notitle
 ```
 
